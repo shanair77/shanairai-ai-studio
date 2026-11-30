@@ -15,6 +15,7 @@ import { BOY_WOLF_COMPONENTS } from "./stories/boy-wolf";
 import { RED_HOOD_COMPONENTS } from "./stories/red-hood";
 import { CROW_PITCHER_COMPONENTS } from "./stories/crow-pitcher";
 import { GOLDILOCKS_COMPONENTS } from "./stories/goldilocks";
+import { NORTH_WIND_SUN_COMPONENTS } from "./stories/north-wind-sun";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -159,6 +160,20 @@ export const PACKAGING: Record<string, StoryPackaging> = {
       ],
     },
   },
+  NorthWindSunStory: {
+    title: { en: "The North Wind and the Sun", es: "El Viento del Norte y el Sol" },
+    components: NORTH_WIND_SUN_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/north-wind-sun/music.mp3",
+    playlist: "fables",
+    short: {
+      segments: [
+        { scene: "blow", from: 0.5, zoom: 0.85, focusX: 940 },
+        { scene: "tight", from: 2, zoom: 0.85, focusX: 900 },
+        { scene: "hoodie", from: 4.3, to: 14.6, zoom: 1, focusX: 1000 },
+        { scene: "moral", to: 11, zoom: 0.75, focusX: 960 },
+      ],
+    },
+  },
 };
 
 export type CompilationSpec = {
@@ -178,5 +193,10 @@ export const COMPILATIONS: CompilationSpec[] = [
     id: "Compilation01",
     title: { en: "Bedtime Stories for Kids: Collection 1", es: "Cuentos para dormir: Colección 1" },
     storyIds: ["CountryMouseStory", "TortoiseHareStory", "LionMouseStory", "AntGrasshopperStory", "ThreePigsStory"],
+  },
+  {
+    id: "Compilation02",
+    title: { en: "Bedtime Stories for Kids: Collection 2", es: "Cuentos para dormir: Colección 2" },
+    storyIds: ["BoyWolfStory", "RedHoodStory", "CrowPitcherStory", "GoldilocksStory", "NorthWindSunStory"],
   },
 ];

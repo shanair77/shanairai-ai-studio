@@ -24,6 +24,8 @@ import { CrowPitcherStory, CrowPitcherThumbnail, defaultCrowPitcherStoryProps } 
 import { SCENES as CROW_PITCHER_SCENES } from "./stories/crow-pitcher/story";
 import { GoldilocksStory, GoldilocksThumbnail, defaultGoldilocksStoryProps } from "./stories/goldilocks";
 import { SCENES as GOLDILOCKS_SCENES } from "./stories/goldilocks/story";
+import { NorthWindSunStory, NorthWindSunThumbnail, defaultNorthWindSunStoryProps } from "./stories/north-wind-sun";
+import { SCENES as NORTH_WIND_SUN_SCENES } from "./stories/north-wind-sun/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -107,5 +109,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultGoldilocksStoryProps,
     scenes: GOLDILOCKS_SCENES,
     Thumbnail: GoldilocksThumbnail,
+  },
+  {
+    id: "NorthWindSunStory",
+    title: "The North Wind and the Sun",
+    component: NorthWindSunStory,
+    defaultProps: defaultNorthWindSunStoryProps,
+    scenes: NORTH_WIND_SUN_SCENES,
+    Thumbnail: NorthWindSunThumbnail,
   },
 ];
