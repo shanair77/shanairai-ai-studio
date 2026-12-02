@@ -26,6 +26,8 @@ import { GoldilocksStory, GoldilocksThumbnail, defaultGoldilocksStoryProps } fro
 import { SCENES as GOLDILOCKS_SCENES } from "./stories/goldilocks/story";
 import { NorthWindSunStory, NorthWindSunThumbnail, defaultNorthWindSunStoryProps } from "./stories/north-wind-sun";
 import { SCENES as NORTH_WIND_SUN_SCENES } from "./stories/north-wind-sun/story";
+import { HanselGretelStory, HanselGretelThumbnail, defaultHanselGretelStoryProps } from "./stories/hansel-gretel";
+import { SCENES as HANSEL_GRETEL_SCENES } from "./stories/hansel-gretel/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -117,5 +119,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultNorthWindSunStoryProps,
     scenes: NORTH_WIND_SUN_SCENES,
     Thumbnail: NorthWindSunThumbnail,
+  },
+  {
+    id: "HanselGretelStory",
+    title: "Hansel and Gretel",
+    component: HanselGretelStory,
+    defaultProps: defaultHanselGretelStoryProps,
+    scenes: HANSEL_GRETEL_SCENES,
+    Thumbnail: HanselGretelThumbnail,
   },
 ];

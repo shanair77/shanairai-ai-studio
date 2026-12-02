@@ -16,6 +16,7 @@ import { RED_HOOD_COMPONENTS } from "./stories/red-hood";
 import { CROW_PITCHER_COMPONENTS } from "./stories/crow-pitcher";
 import { GOLDILOCKS_COMPONENTS } from "./stories/goldilocks";
 import { NORTH_WIND_SUN_COMPONENTS } from "./stories/north-wind-sun";
+import { HANSEL_GRETEL_COMPONENTS } from "./stories/hansel-gretel";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -171,6 +172,20 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "tight", from: 2, zoom: 0.85, focusX: 900 },
         { scene: "hoodie", from: 4.3, to: 14.6, zoom: 1, focusX: 1000 },
         { scene: "moral", to: 11, zoom: 0.75, focusX: 960 },
+      ],
+    },
+  },
+  HanselGretelStory: {
+    title: { en: "Hansel and Gretel", es: "Hansel y Gretel" },
+    components: HANSEL_GRETEL_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/hansel-gretel/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      segments: [
+        { scene: "crumbs", from: 7.2, zoom: 1, focusX: [880, 1150], panAt: [4, 5.6] },
+        { scene: "chores", from: 0.3, to: 13, zoom: 1, focusX: [620, 820], panAt: [6.5, 8] },
+        { scene: "lullaby", from: 2.7, zoom: 0.85, focusX: [820, 1200], panAt: [13, 15] },
+        { scene: "moral", to: 11.3, zoom: 0.75, focusX: 960 },
       ],
     },
   },
