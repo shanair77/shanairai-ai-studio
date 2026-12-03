@@ -11,3 +11,4 @@ export * from "./lang";
 export * from "./brand";
 export * from "./StoryShort";
 export * from "./Compilation";
+export * from "./look";

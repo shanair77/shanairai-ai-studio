@@ -28,6 +28,7 @@ import {
   type Lang,
   type StoryAudioProps,
 } from "./kit";
+import { LookPreviewScene, LookPreviewShort, LookPreviewThumb, lookPreviewSceneMetadata } from "./LookPreview";
 import { STORIES, type KidsStory } from "./registry";
 import { COMPILATIONS, PACKAGING } from "./series";
 
@@ -166,5 +167,32 @@ export const KidsCompositions: React.FC = () => (
           />
         ));
     })}
+    {/* Look previews (style comparisons only; see LookPreview.tsx). */}
+    <Composition
+      id="LookPreviewScene"
+      component={LookPreviewScene}
+      durationInFrames={10 * FPS}
+      fps={FPS}
+      width={WIDTH}
+      height={HEIGHT}
+      defaultProps={{ storyId: "CrowPitcherStory", sceneId: "pebbles", look: "bright" as const }}
+      calculateMetadata={lookPreviewSceneMetadata}
+    />
+    <Still
+      id="LookPreviewThumb"
+      component={LookPreviewThumb}
+      width={THUMB_WIDTH}
+      height={THUMB_HEIGHT}
+      defaultProps={{ storyId: "CrowPitcherStory", look: "bright" as const }}
+    />
+    <Composition
+      id="LookPreviewShort"
+      component={LookPreviewShort}
+      durationInFrames={60 * FPS}
+      fps={FPS}
+      width={SHORT_WIDTH}
+      height={SHORT_HEIGHT}
+      defaultProps={{ storyId: "CrowPitcherStory", look: "bright" as const, hook: { en: "WHERE'S THE WATER?!", es: "¿Y EL AGUA?!" } }}
+    />
   </>
 );

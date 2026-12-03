@@ -24,4 +24,6 @@ export const place = ({ x, y, size = 200, flip, rotate = 0, opacity = 1 }: Place
   rotate: `${rotate}deg`,
   scale: flip ? "-1 1" : "1 1",
   opacity,
+  // Outline from the active look (see look.tsx); none in the default pastel look.
+  filter: "var(--char-outline, none)",
 });

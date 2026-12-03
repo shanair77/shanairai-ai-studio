@@ -24,6 +24,7 @@ import { LangProvider, useT, type Lang, type Localized } from "./lang";
 import { clamp, easeInOut, easeOut } from "./motion";
 import { C } from "./palette";
 import { Sparkle } from "./Props";
+import { LookLayer, type LookName } from "./look";
 import { Captions, Narration, STORY_FONT, useStoryFont } from "./StoryShell";
 import { type StoryScene, localizeScene, sceneFrames } from "./timeline";
 
@@ -50,6 +51,42 @@ export type ShortSegment = {
 
 export type ShortSpec = {
   segments: ShortSegment[];
+  /** Big headline over the opening seconds (and the Short's cover frame), e.g. "WHERE'S THE WATER?!". Two to four words. */
+  hook?: Localized;
+};
+
+export const HOOK_SECONDS = 2.6;
+
+/** The opening headline: pops in, holds, then floats away before the story gets going. */
+const Hook: React.FC<{ text: Localized }> = ({ text }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = useT();
+  const end = Math.round(HOOK_SECONDS * fps);
+  const pop = interpolate(frame, [0, 8, 12], [0.6, 1.08, 1], { ...clamp, easing: easeOut });
+  const out = interpolate(frame, [end - 10, end], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "flex-start", paddingTop: HEADER + 90, opacity: out }}>
+      <div
+        style={{
+          fontSize: 132,
+          fontWeight: 700,
+          lineHeight: 0.98,
+          color: "#FFD84A",
+          WebkitTextStroke: `16px #3B2C4A`,
+          paintOrder: "stroke fill",
+          textShadow: "0 10px 0 rgba(59,44,74,0.35)",
+          textAlign: "center",
+          maxWidth: 1000,
+          textWrap: "balance",
+          scale: `${pop}`,
+          rotate: "-3deg",
+        }}
+      >
+        {t(text)}
+      </div>
+    </AbsoluteFill>
+  );
 };
 
 const segmentFrames = (seg: ShortSegment, scene: StoryScene, fps: number) => {
@@ -183,6 +220,7 @@ export type StoryShortProps<S extends StoryScene> = {
   Thumbnail: React.FC;
   music: string | null;
   lang: Lang;
+  look?: LookName;
 };
 
 export function StoryShort<S extends StoryScene>({
@@ -193,6 +231,7 @@ export function StoryShort<S extends StoryScene>({
   Thumbnail,
   music,
   lang,
+  look,
 }: StoryShortProps<S>) {
   useStoryFont();
   const { fps, durationInFrames } = useVideoConfig();
@@ -219,7 +258,9 @@ export function StoryShort<S extends StoryScene>({
             <Sequence key={i} name={`Short ${i + 1} · ${scene.label}`} from={from} durationInFrames={len}>
               <SceneWindow seg={seg} len={len}>
                 <Sequence from={-start} durationInFrames={sceneFrames(scene, fps)}>
-                  <Comp scene={scene} />
+                  <LookLayer look={look}>
+                    <Comp scene={scene} />
+                  </LookLayer>
                 </Sequence>
               </SceneWindow>
               <Sequence from={-start} durationInFrames={sceneFrames(scene, fps)} layout="none">
@@ -229,6 +270,11 @@ export function StoryShort<S extends StoryScene>({
             </Sequence>
           );
         })}
+        {spec.hook ? (
+          <Sequence name="Hook" durationInFrames={Math.round(HOOK_SECONDS * fps)}>
+            <Hook text={spec.hook} />
+          </Sequence>
+        ) : null}
         <Sequence name="End card" from={at} durationInFrames={endLen}>
           <EndCard Thumbnail={Thumbnail} />
         </Sequence>
