@@ -24,6 +24,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { INTRO_SECONDS, OUTRO_SECONDS, SeriesIntro, SeriesOutro } from "./brand";
+import { LookLayer } from "./look";
 import { LangProvider, type Lang } from "./lang";
 import { clamp } from "./motion";
 import { C } from "./palette";
@@ -208,7 +209,9 @@ export function StoryShell<S extends StoryScene>({
             return (
               <Sequence key={scene.id} name={`${i + 1} · ${scene.label}`} from={from} durationInFrames={len}>
                 <PageTurn first={i === 0 && !branding} last={i === timeline.length - 1 && !branding}>
-                  <Comp scene={scene} />
+                  <LookLayer>
+                    <Comp scene={scene} />
+                  </LookLayer>
                 </PageTurn>
                 {showCaptions ? (
                   <Sequence name={`Captions · ${scene.label}`} layout="none">

@@ -89,6 +89,16 @@ python3 scripts/mouse-music.py public/kids/<slug>/music.wav --transpose <-3..4> 
 ffmpeg -v error -y -i public/kids/<slug>/music.wav -c:a libmp3lame -b:a 160k public/kids/<slug>/music.mp3 && rm public/kids/<slug>/music.wav
 ```
 
+## Look (house style since 2026-12-03)
+
+Videos render in the **"bright pastel"** look (`DEFAULT_LOOK` in `src/kids/kit/look.tsx`): the kit
+lifts colour and draws a soft ink outline round everything positioned with `place()`. So:
+position every character and prop with `place()` (that is what gets the outline), keep
+backgrounds as plain shapes (no outline), give characters big, readable eyes and clear
+expressions (surprised, happy, sleepy) that read at phone size, and prefer clear mid-tone
+colours over near-white ones (very pale fills barely change under the look). Don't add CSS
+filters yourself; the look layer owns them.
+
 ## 4. Build the story in code
 
 Create `src/kids/stories/<slug>/`:
@@ -162,6 +172,12 @@ the default zoom 1.25, so set `focusX` on the action and use `[from, to]` + `pan
 the segment) to follow it at the right beat; use `zoom: 1` (or 0.75 for the moral card) for wide
 shots. Render 4–5 stills of `<Id>Short` and look at them: characters and bubbles in frame,
 captions readable.
+
+**Hook (required):** set `PACKAGING[<Id>].short.hook` to a 2–4 word headline in capitals that
+makes a scroller stop, in both languages, e.g. `{ en: "WHERE'S THE WATER?!", es: "¿Y EL AGUA?!" }`
+or `{ en: "NOT BY THE HAIR?!", es: "¡NI POR UN PELO!" }`. It pops up over the first 2.6 s, so
+it should name the story's surprise or question, never spoil the ending. Check a still at
+frame 24: the headline must not cover a character's face.
 
 ## 6. Render
 

@@ -17,7 +17,7 @@ import { AbsoluteFill } from "remotion";
 export type LookName = "pastel" | "bright" | "bold";
 
 /** The look new videos use unless a composition is given another. */
-export const DEFAULT_LOOK: LookName = "pastel";
+export const DEFAULT_LOOK: LookName = "bright"; // owner chose "bright pastel" on 2026-12-03
 
 type LookSpec = { filter: string; outline: { width: number; color: string } | null };
 

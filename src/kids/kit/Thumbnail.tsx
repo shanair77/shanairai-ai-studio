@@ -10,6 +10,7 @@ import React from "react";
 import { AbsoluteFill } from "remotion";
 import { SERIES } from "./brand";
 import { useT, type Localized } from "./lang";
+import { LookLayer } from "./look";
 import { C } from "./palette";
 import { STORY_FONT, useStoryFont } from "./StoryShell";
 
@@ -42,7 +43,7 @@ export const ThumbnailFrame: React.FC<ThumbnailFrameProps> = ({
   return (
     <AbsoluteFill style={{ backgroundColor: C.sky, fontFamily: STORY_FONT, overflow: "hidden" }}>
       <div style={{ position: "absolute", width: 1920, height: 1080, scale: `${THUMB_WIDTH / 1920}`, transformOrigin: "0 0" }}>
-        {children}
+        <LookLayer>{children}</LookLayer>
       </div>
       <AbsoluteFill
         style={{
