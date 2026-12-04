@@ -28,6 +28,8 @@ import { NorthWindSunStory, NorthWindSunThumbnail, defaultNorthWindSunStoryProps
 import { SCENES as NORTH_WIND_SUN_SCENES } from "./stories/north-wind-sun/story";
 import { HanselGretelStory, HanselGretelThumbnail, defaultHanselGretelStoryProps } from "./stories/hansel-gretel";
 import { SCENES as HANSEL_GRETEL_SCENES } from "./stories/hansel-gretel/story";
+import { FoxStorkStory, FoxStorkThumbnail, defaultFoxStorkStoryProps } from "./stories/fox-stork";
+import { SCENES as FOX_STORK_SCENES } from "./stories/fox-stork/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -127,5 +129,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultHanselGretelStoryProps,
     scenes: HANSEL_GRETEL_SCENES,
     Thumbnail: HanselGretelThumbnail,
+  },
+  {
+    id: "FoxStorkStory",
+    title: "The Fox and the Stork",
+    component: FoxStorkStory,
+    defaultProps: defaultFoxStorkStoryProps,
+    scenes: FOX_STORK_SCENES,
+    Thumbnail: FoxStorkThumbnail,
   },
 ];

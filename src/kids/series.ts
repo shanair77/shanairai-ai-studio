@@ -17,6 +17,7 @@ import { CROW_PITCHER_COMPONENTS } from "./stories/crow-pitcher";
 import { GOLDILOCKS_COMPONENTS } from "./stories/goldilocks";
 import { NORTH_WIND_SUN_COMPONENTS } from "./stories/north-wind-sun";
 import { HANSEL_GRETEL_COMPONENTS } from "./stories/hansel-gretel";
+import { FOX_STORK_COMPONENTS } from "./stories/fox-stork";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -186,6 +187,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "chores", from: 0.3, to: 13, zoom: 1, focusX: [620, 820], panAt: [6.5, 8] },
         { scene: "lullaby", from: 2.7, zoom: 0.85, focusX: [820, 1200], panAt: [13, 15] },
         { scene: "moral", to: 11.3, zoom: 0.75, focusX: 960 },
+      ],
+    },
+  },
+  FoxStorkStory: {
+    title: { en: "The Fox and the Stork", es: "El Zorro y la Cigüeña" },
+    components: FOX_STORK_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/fox-stork/music.mp3",
+    playlist: "fables",
+    short: {
+      hook: { en: "NOSE STUCK?!", es: "¡HOCICO ATORADO!" },
+      segments: [
+        { scene: "stuck", from: 0.3, to: 13.8, zoom: 0.85, focusX: 900 },
+        { scene: "dinner", from: 3.6, to: 18.4, zoom: 0.85, focusX: 1000 },
+        { scene: "smoothie", from: 6.8, zoom: 1, focusX: [900, 1150], panAt: [3, 5] },
+        { scene: "moral", to: 10.3, zoom: 0.75, focusX: 960 },
       ],
     },
   },
