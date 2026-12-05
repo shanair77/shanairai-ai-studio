@@ -167,3 +167,19 @@ Full Season 1, Morocco to Cape Town: [Season 1 link]
 ```
 
 **Tags:** Cape Town, South Africa, Boulders Beach, African penguin, Table Mountain, Robben Island, Bo-Kaap, Hermanus whales
+
+---
+
+## Hosted copies for Make
+
+Make (Core plan) can only move files up to 100 MB, so the Shorts were re-encoded to 59–74 MB (`out/youtube/`, ~5.6 Mbit/s) and hosted in Higgsfield storage. The Make scenario downloads each Short from these links. The Season 1 video (419 MB) is uploaded by hand in YouTube Studio.
+
+| Short | Hosted link |
+|---|---|
+| 01-Morocco | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/d935726d-c3b6-45ad-b567-620c73c0fe6a.mp4 |
+| 02-Egypt | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/95c979d9-3599-4a0a-8636-7486d1158395.mp4 |
+| 03-Tanzania | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/50472478-d3cd-4092-a157-b8e24170be3a.mp4 |
+| 04-VictoriaFalls | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/95395213-e584-4848-b316-39514179d7e8.mp4 |
+| 05-Okavango | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/a75d2264-dd5f-4c41-971d-03692faac212.mp4 |
+| 06-Namibia | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/b21fd1b9-6357-4e38-8ee1-cbfae7a98beb.mp4 |
+| 07-CapeTown | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/27452703-6c02-409d-93e6-6688a4a1aa2b.mp4 |
