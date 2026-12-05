@@ -86,7 +86,7 @@ Full Season 1, Morocco to Cape Town: [Season 1 link]
 
 ### 02 · Egypt
 
-**Title:** Cleopatra lived closer to the Moon landing than to the Great Pyramid · Egypt | Postcards from Africa 02
+**Title:** Cleopatra lived closer to the Moon landing than to the Great Pyramid | Postcards from Africa 02
 
 ```
 Stop two: the pyramids of Giza, the Sphinx, Khan el-Khalili, koshary, the Nile, Karnak, Tutankhamun's treasures at the Grand Egyptian Museum, Abu Simbel and the Red Sea.
@@ -128,7 +128,7 @@ Full Season 1, Morocco to Cape Town: [Season 1 link]
 
 ### 05 · Okavango Delta
 
-**Title:** The river that flows into a desert and never reaches the sea · Okavango Delta | Postcards from Africa 05
+**Title:** A river that flows into a desert, not the sea · Okavango Delta | Postcards from Africa 05
 
 ```
 Stop five: the Okavango Delta in Botswana. The flood from Angola, mokoro trips through the reeds, elephants, Moremi's wild dogs, the rock paintings of Tsodilo, and why Botswana's money is called pula.
@@ -187,4 +187,20 @@ Make (Core plan) can only move files up to 100 MB, so the Shorts were re-encoded
 ## Posting through Make
 
 - **Scenario:** "Postcards From... → YouTube (Public)" (Make scenario 7322141), on-demand. Inputs: video URL, title, description, tags, optional thumbnail URL and playlist ID. Posts **Public**, **not made for kids**, category Travel & Events, to the **Postcards From...** channel (@postcardsfrom...wya1, `UCjkwpeYCOsOf7zsWbgkSKOA`) through the "Postcards From... YouTube" connection (a brand account; check any reconnect still reports this channel).
-- **Posted:** 01 · Morocco → https://youtu.be/LwpqY8g1ywk (December 5, 2026). The "Full Season 1" line was left out of its description until the Season 1 video is up.
+- **Optional `publish_at` input:** an ISO 8601 time uploads the video as Private and YouTube makes it public at that time (no need for Make to be running then). Empty = public immediately.
+- **YouTube titles max out at 100 characters.** The Egypt and Okavango titles were shortened to fit (see above).
+- **Egypt's hosted file:** Make was refused ("Forbidden") on the original Egypt link twice, though it loaded elsewhere; a re-packaged copy (same video, `out/youtube/PostcardsFrom-Africa02.mp4`) at `https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/d34538c2-1556-4458-b777-703d07a66eae.mp4` worked. If a link fails the same way, re-package and re-host it.
+
+**Schedule (all checked on YouTube after upload: correct privacy and date, not made for kids; 5:00 PM Eastern = 22:00 UTC):**
+
+| Short | Video | Goes public |
+|---|---|---|
+| 01 · Morocco | https://youtu.be/LwpqY8g1ywk | December 5, 2026 (posted immediately) |
+| 02 · Egypt | https://youtu.be/KG90HuM2Kgs | December 6, 5:00 PM ET |
+| 03 · Tanzania | https://youtu.be/y4ZCnQ7VjJ4 | December 7, 5:00 PM ET |
+| 04 · Victoria Falls | https://youtu.be/Yju3g7AwVG0 | December 8, 5:00 PM ET |
+| 05 · Okavango Delta | https://youtu.be/bkt9ZzNAfFM | December 9, 5:00 PM ET |
+| 06 · Namibia | https://youtu.be/1ja6SwUoX5k | December 10, 5:00 PM ET |
+| 07 · Cape Town | https://youtu.be/1rl7z9wLJno | December 11, 5:00 PM ET |
+
+The "Full Season 1" line was left out of every Short's description until the Season 1 video is up; add it afterwards (Studio, or Make's YouTube "Update a Video Details" module).
