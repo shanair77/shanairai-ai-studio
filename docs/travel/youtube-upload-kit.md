@@ -183,3 +183,8 @@ Make (Core plan) can only move files up to 100 MB, so the Shorts were re-encoded
 | 05-Okavango | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/a75d2264-dd5f-4c41-971d-03692faac212.mp4 |
 | 06-Namibia | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/b21fd1b9-6357-4e38-8ee1-cbfae7a98beb.mp4 |
 | 07-CapeTown | https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/27452703-6c02-409d-93e6-6688a4a1aa2b.mp4 |
+
+## Posting through Make
+
+- **Scenario:** "Postcards From... → YouTube (Public)" (Make scenario 7322141), on-demand. Inputs: video URL, title, description, tags, optional thumbnail URL and playlist ID. Posts **Public**, **not made for kids**, category Travel & Events, to the **Postcards From...** channel (@postcardsfrom...wya1, `UCjkwpeYCOsOf7zsWbgkSKOA`) through the "Postcards From... YouTube" connection (a brand account; check any reconnect still reports this channel).
+- **Posted:** 01 · Morocco → https://youtu.be/LwpqY8g1ywk (December 5, 2026). The "Full Season 1" line was left out of its description until the Season 1 video is up.
