@@ -18,6 +18,7 @@ import { GOLDILOCKS_COMPONENTS } from "./stories/goldilocks";
 import { NORTH_WIND_SUN_COMPONENTS } from "./stories/north-wind-sun";
 import { HANSEL_GRETEL_COMPONENTS } from "./stories/hansel-gretel";
 import { FOX_STORK_COMPONENTS } from "./stories/fox-stork";
+import { JACK_BEANSTALK_COMPONENTS } from "./stories/jack-beanstalk";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -202,6 +203,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "dinner", from: 3.6, to: 18.4, zoom: 0.85, focusX: 1000 },
         { scene: "smoothie", from: 6.8, zoom: 1, focusX: [900, 1150], panAt: [3, 5] },
         { scene: "moral", to: 10.3, zoom: 0.75, focusX: 960 },
+      ],
+    },
+  },
+  JackBeanstalkStory: {
+    title: { en: "Jack and the Beanstalk (2026 Edition)", es: "Juan y los Frijoles Mágicos (Edición 2026)" },
+    components: JACK_BEANSTALK_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/jack-beanstalk/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "WHO LIVES UP THERE?!", es: "¿QUIÉN VIVE ARRIBA?" },
+      segments: [
+        { scene: "giant", from: 3.2, zoom: 0.85, focusX: 1100 },
+        { scene: "grow", from: 3.8, focusX: [700, 900], panAt: [0, 6] },
+        { scene: "escape", from: 10, zoom: 0.85, focusX: [760, 820], panAt: [0, 7] },
+        { scene: "moral", to: 10.6, zoom: 0.75, focusX: 960 },
       ],
     },
   },

@@ -30,6 +30,8 @@ import { HanselGretelStory, HanselGretelThumbnail, defaultHanselGretelStoryProps
 import { SCENES as HANSEL_GRETEL_SCENES } from "./stories/hansel-gretel/story";
 import { FoxStorkStory, FoxStorkThumbnail, defaultFoxStorkStoryProps } from "./stories/fox-stork";
 import { SCENES as FOX_STORK_SCENES } from "./stories/fox-stork/story";
+import { JackBeanstalkStory, JackBeanstalkThumbnail, defaultJackBeanstalkStoryProps } from "./stories/jack-beanstalk";
+import { SCENES as JACK_BEANSTALK_SCENES } from "./stories/jack-beanstalk/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -137,5 +139,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultFoxStorkStoryProps,
     scenes: FOX_STORK_SCENES,
     Thumbnail: FoxStorkThumbnail,
+  },
+  {
+    id: "JackBeanstalkStory",
+    title: "Jack and the Beanstalk",
+    component: JackBeanstalkStory,
+    defaultProps: defaultJackBeanstalkStoryProps,
+    scenes: JACK_BEANSTALK_SCENES,
+    Thumbnail: JackBeanstalkThumbnail,
   },
 ];
