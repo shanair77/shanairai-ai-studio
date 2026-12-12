@@ -204,3 +204,11 @@ Make (Core plan) can only move files up to 100 MB, so the Shorts were re-encoded
 | 07 · Cape Town | https://youtu.be/1rl7z9wLJno | December 11, 5:00 PM ET |
 
 The "Full Season 1" line was left out of every Short's description until the Season 1 video is up; add it afterwards (Studio, or Make's YouTube "Update a Video Details" module).
+
+## Season 1 video (posted through Make)
+
+- **Live:** https://youtu.be/gNx7MeZxVXg, "Africa in 12 Minutes: Morocco to Cape Town | Postcards from Africa · Season 1", posted December 12, 2026: public, not made for kids, 12:29, chapters in the description, painted thumbnail sent (needs a phone-verified channel to show).
+- **Upload copy:** the 419 MB master was re-encoded to 92 MB (`out/youtube/PostcardsFrom-Africa-Season1.mp4`, H.264 two-pass ~880 kbit/s, 1080p) to fit Make's 100 MB limit; a side-by-side check showed no visible difference on the paintings or the handwriting.
+- **All seven Shorts' descriptions now link to it** ("Watch the full Season 1, Morocco to Cape Town: https://youtu.be/gNx7MeZxVXg"), updated with the "Postcards From... → Update video text" scenario (Make 7421498), which rewrites title, description and tags together, so always send all three.
+
+**Hosting lesson (Higgsfield):** after an upload is confirmed with Higgsfield, the original file soon stops being downloadable in full ("Forbidden"/AccessDenied), though partial requests may still be answered from cache. Hand the link to Make **right after the upload, before confirming it**; check with a full request (`curl -I` → 200), not a partial one.
