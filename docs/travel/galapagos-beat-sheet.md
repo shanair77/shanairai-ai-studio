@@ -1,4 +1,4 @@
-# Postcards From South America · Stop 02: the Galápagos, Ecuador (Beat Sheet v1, decisions open)
+# Postcards From South America · Stop 02: the Galápagos, Ecuador (Beat Sheet v1, produced)
 
 | | |
 |---|---|
@@ -118,3 +118,13 @@ Every fact below was checked before writing (sources at the end). Where sources 
 | Ecuador uses the US dollar; Spanish; warm season Dec–May, cool season Jun–Nov | Widely documented general facts (sources didn't contradict them) | [Galápagos Conservancy](https://www.galapagos.org/travel/park-rules/) |
 
 **Left out on purpose:** an exact distance from the mainland (sources give 900 to 1,000 km, so no number is used); Lonesome George (moving, but it takes the episode toward extinction, so it could be a fact card if you want it); species counts for tortoises (sources give 10 to 13 living species).
+
+---
+
+## As produced (v1 render)
+
+- **Picks:** sea lion on a bench hook · Cape Town callback card on the penguin beat ("Remember Cape Town?") · "Next stop: Machu Picchu" (Machu Picchu doodle on the next-stop map).
+- **Runtime:** 89.3 s Short (`PostcardsGalapagos`); it joins the Season 2 journal after Cartagena.
+- **Clips:** tortoise, sea lion snorkel and Kicker Rock on Kling (5 s each); marine iguanas on MiniMax (6 s). The Beagle, boobies and penguins are painted plates. The snorkel clip took about 20 minutes to come back; the others took 3–5.
+- **Sound:** the harbour and penguin-shore beds swung between loud calls and near-silence, so they were levelled (steady around -32 dB) to stop quiet dips under the narration.
+- **Engine:** the `bench` hook scene (code-drawn: bench, harbour railing, lamp post, a sea lion that humps in, hops up and falls asleep), Ecuador's flag, and the `machupicchu` doodle.

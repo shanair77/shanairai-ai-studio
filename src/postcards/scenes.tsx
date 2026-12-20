@@ -125,8 +125,22 @@ const ColombiaFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, borde
   </svg>
 );
 
+/** Ecuador's flag: the same yellow-blue-red bands as Colombia's, with a simplified coat of arms in the centre. */
+const EcuadorFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
+  <svg width={w} height={(w * 2) / 3} viewBox="0 0 60 40" style={{ borderRadius: 4, outline: `3px solid ${border}` }}>
+    <rect width={60} height={20} fill="#ffdd00" />
+    <rect y={20} width={60} height={10} fill="#034ea2" />
+    <rect y={30} width={60} height={10} fill="#ed1c24" />
+    <ellipse cx={30} cy={20} rx={5.5} ry={7} fill="#6fb3e0" stroke="#7a5a2a" strokeWidth={1.4} />
+    <path d="M 24.5 13.5 Q 30 10 35.5 13.5 L 33 15 Q 30 13 27 15 Z" fill="#5a4630" />
+    <path d="M 26 23 Q 30 20 34 23 L 34 25 L 26 25 Z" fill="#3f8f4a" />
+  </svg>
+);
+
 const OneFlag: React.FC<{ country: FlagId; w?: number; border?: string }> = ({ country, w, border }) =>
-  country === "colombia" ? (
+  country === "ecuador" ? (
+    <EcuadorFlag w={w} border={border} />
+  ) : country === "colombia" ? (
     <ColombiaFlag w={w} border={border} />
   ) : country === "southafrica" ? (
     <SouthAfricaFlag w={w} border={border} />
@@ -703,6 +717,86 @@ export const WallsScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   );
 };
 
+/* ------------------------------------------------------------------ hook: a sea lion naps on a bench */
+/** A harbour-front bench is drawn in; a sea lion humps its way in from the right, hops up onto the seat,
+ *  sprawls out and falls asleep, with a few floating "z"s. */
+export const BenchScene: React.FC<{ ep: Episode }> = ({ ep }) => {
+  const f = useCurrentFrame();
+  const labels = ep.bench ?? { label: "", place: "" };
+  const wash = interpolate(f, [0, 25], [0, 1], clamp);
+  const seat = 1180;
+  const ground = 1330;
+  const slide = interpolate(f, [42, 92], [0, 1], { ...clamp, easing: Easing.out(Easing.quad) });
+  const hop = interpolate(f, [92, 106], [0, 1], { ...clamp, easing: Easing.inOut(Easing.quad) });
+  const x = interpolate(slide, [0, 1], [1360, 640]) + interpolate(hop, [0, 1], [0, -100]);
+  const y = interpolate(hop, [0, 1], [ground, seat]) - Math.sin(hop * Math.PI) * 90 - (slide > 0 && slide < 1 ? Math.abs(Math.sin(f * 0.5)) * 14 : 0);
+  const tilt = hop > 0 && hop < 1 ? interpolate(hop, [0, 0.5, 1], [0, -14, 0]) : slide < 1 ? Math.sin(f * 0.5) * 3 : 0;
+  const breathe = f > 110 ? 1 + Math.sin(f * 0.16) * 0.015 : 1;
+  const asleep = f > 112;
+  const done = 135;
+  return (
+    <Paper>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
+        <rect x={0} y={420} width={1080} height={400} fill="#9fd0e6" opacity={wash * 0.7} />
+        <rect x={0} y={820} width={1080} height={180} fill="#2f9fb8" opacity={wash * 0.8} />
+        {[[60, 880, 360], [460, 930, 780], [760, 870, 1040], [180, 965, 560]].map(([x1, yy, x2], i) => (
+          <path key={i} d={`M ${x1} ${yy} Q ${(x1 + x2) / 2} ${yy - 12} ${x2} ${yy}`} fill="none" stroke="#e0f3f5" strokeWidth={4} strokeLinecap="round" opacity={wash * 0.75} />
+        ))}
+        {/* Promenade, sea wall and railing. */}
+        <rect x={0} y={1000} width={1080} height={410} fill="#efdcb4" opacity={wash} />
+        <line x1={0} y1={1000} x2={1080} y2={1000} stroke={INK} strokeWidth={5} pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 0, 22)} />
+        <path d={Array.from({ length: 12 }, (_, i) => `M ${i * 95 + 20} 1000 L ${i * 95 + 20} 930`).join(" ") + " M 0 930 L 1080 930"} stroke={INK} strokeWidth={4} fill="none" pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 6, 34)} />
+        {/* Lamp post. */}
+        <path d="M 930 1300 L 930 860 M 930 860 Q 930 830 960 830 L 990 830" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 10, 34)} />
+        <path d="M 975 830 L 1005 830 L 1000 860 L 980 860 Z" fill="#f2c14e" stroke={INK} strokeWidth={4} opacity={wash} />
+        {/* The bench. */}
+        <g opacity={1}>
+          <path d="M 300 1060 L 780 1060 L 780 1090 L 300 1090 Z M 300 1110 L 780 1110 L 780 1140 L 300 1140 Z" fill="#b5763f" opacity={wash} />
+          <path d={`M 290 ${seat} L 790 ${seat} L 790 ${seat + 28} L 290 ${seat + 28} Z`} fill="#c98a4f" opacity={wash} />
+          <path
+            d={`M 300 1060 L 780 1060 L 780 1090 L 300 1090 Z M 300 1110 L 780 1110 L 780 1140 L 300 1140 Z M 290 ${seat} L 790 ${seat} L 790 ${seat + 28} L 290 ${seat + 28} Z M 330 1050 L 330 ${seat} M 750 1050 L 750 ${seat} M 330 ${seat + 28} L 320 ${ground} M 750 ${seat + 28} L 760 ${ground}`}
+            fill="none" stroke={INK} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 12, 44)}
+          />
+        </g>
+        <line x1={0} y1={ground + 4} x2={1080} y2={ground + 4} stroke="#c9b48a" strokeWidth={4} opacity={wash} />
+        {/* The sea lion (facing left, head at the left end). */}
+        <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${breathe})`} opacity={f >= 42 ? 1 : 0}>
+          <path d="M -150 10 Q -170 -60 -110 -82 Q 0 -110 120 -70 Q 200 -45 236 -8 Q 200 14 120 14 L -120 14 Q -150 14 -150 10 Z" fill="#7d5c40" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M -60 -60 Q 40 -80 140 -50" fill="none" stroke="#a07a58" strokeWidth={8} strokeLinecap="round" opacity={0.7} />
+          <ellipse cx={-165} cy={-78} rx={52} ry={40} fill="#7d5c40" stroke={INK} strokeWidth={5} />
+          <ellipse cx={-212} cy={-64} rx={26} ry={19} fill="#8f6c4e" stroke={INK} strokeWidth={4} />
+          <ellipse cx={-234} cy={-70} rx={7} ry={5} fill={INK} />
+          <path d="M -215 -56 L -258 -50 M -215 -60 L -256 -62 M -210 -52 L -250 -40" stroke={INK} strokeWidth={2} />
+          {asleep ? (
+            <path d="M -186 -92 q 10 8 22 0" fill="none" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+          ) : (
+            <circle cx={-176} cy={-90} r={7} fill={INK} />
+          )}
+          {/* Front flipper: on the ground while it moves, hanging over the seat once it sleeps. */}
+          <path d={asleep ? "M -90 8 Q -100 60 -130 84 Q -96 90 -72 10 Z" : "M -90 8 Q -110 30 -140 34 Q -100 44 -70 12 Z"} fill="#6b4c33" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M 228 -10 L 280 -38 L 268 -6 L 286 18 Z" fill="#6b4c33" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        </g>
+      </svg>
+      {[0, 1, 2].map((i) => {
+        const t0 = 116 + i * 14;
+        const loop = ((f - t0) % 60 + 60) % 60;
+        const o = f < t0 ? 0 : interpolate(loop, [0, 12, 45, 60], [0, 1, 1, 0]);
+        return (
+          <div key={i} style={{ position: "absolute", left: 330 + i * 46 + loop * 0.8, top: 1000 - i * 60 - loop * 1.2, fontFamily: MARKER, fontSize: 56 + i * 16, color: INK, opacity: o }}>
+            z
+          </div>
+        );
+      })}
+      <div style={{ position: "absolute", top: 180, left: 0, right: 0, textAlign: "center" }}>
+        <div style={{ fontFamily: MARKER, fontSize: 100, color: RED, opacity: interpolate(f, [done, done + 12], [0, 1], clamp), translate: `0 ${interpolate(f, [done, done + 12], [20, 0], clamp)}px` }}>
+          {labels.label}
+        </div>
+        <div style={{ fontFamily: HAND, fontSize: 64, color: INK, opacity: interpolate(f, [done + 8, done + 20], [0, 1], clamp) }}>{labels.place}</div>
+      </div>
+    </Paper>
+  );
+};
+
 /* ------------------------------------------------------------------ season map helpers */
 /** The region the map being drawn belongs to, so pins and routes inside it use its projection. */
 const RegionContext = React.createContext<Region>(REGIONS.africa);
@@ -920,6 +1014,11 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
               <>
                 <path d="M 2 2 Q 8 6 10 10 M 10 10 Q 6 14 1 16 M 10 10 Q 12 15 10 19 M 10 10 Q 16 13 22 14 M 10 10 Q 15 7 21 6" fill="none" stroke="#5b9bd5" strokeWidth={1.4} strokeLinecap="round" />
                 <path d="M 15 18 L 15 12 M 17 18 L 18 11 M 19 18 L 21 13" stroke="#5f8f3a" strokeWidth={0.9} strokeLinecap="round" />
+              </>
+            ) : ep.next.doodle === "machupicchu" ? (
+              <>
+                <path d="M 0 16 L 5 10 L 9 11 L 14 0 L 19 7 L 24 16 Z" fill="#6f9a52" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
+                <path d="M 3 14 L 10 14 M 4.5 12.5 L 9 12.5 M 15 13 L 21 13" stroke="#e8dcc0" strokeWidth={0.8} strokeLinecap="round" />
               </>
             ) : ep.next.doodle === "tortoise" ? (
               <>

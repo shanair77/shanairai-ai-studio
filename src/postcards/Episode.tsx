@@ -25,7 +25,7 @@ import {
   type CalculateMetadataFunction,
 } from "remotion";
 import { HAND, MARKER } from "../styletest/shared";
-import { FinaleScene, FootprintsScene, HookScene, PenguinsScene, WallsScene, INK, MoonbowScene, RiverScene, TreesScene, NextScene, NotesScene, PAPER, RED, TimelineScene, TitleScene } from "./scenes";
+import { FinaleScene, FootprintsScene, HookScene, PenguinsScene, WallsScene, BenchScene, INK, MoonbowScene, RiverScene, TreesScene, NextScene, NotesScene, PAPER, RED, TimelineScene, TitleScene } from "./scenes";
 import type { Beat, Episode, Sound } from "./types";
 
 export const POSTCARDS_FPS = 30;
@@ -284,6 +284,8 @@ const BeatView: React.FC<{ ep: Episode; beat: Beat; frames: number; first: boole
           <PenguinsScene ep={ep} />
         ) : v.scene === "walls" ? (
           <WallsScene ep={ep} />
+        ) : v.scene === "bench" ? (
+          <BenchScene ep={ep} />
         ) : v.scene === "finale" ? (
           <FinaleScene ep={ep} />
         ) : v.scene === "title" ? (
@@ -302,7 +304,7 @@ const BeatView: React.FC<{ ep: Episode; beat: Beat; frames: number; first: boole
           {beat.scribbles ? <Scribbles items={beat.scribbles} /> : null}
         </AbsoluteFill>
       )}
-      {!isScene || v.scene === "hook" || v.scene === "timeline" || v.scene === "footprints" || v.scene === "moonbow" || v.scene === "river" || v.scene === "trees" || v.scene === "penguins" || v.scene === "walls" || v.scene === "notes" ? <Caption text={beat.text} voSeconds={beat.voSeconds} /> : null}
+      {!isScene || v.scene === "hook" || v.scene === "timeline" || v.scene === "footprints" || v.scene === "moonbow" || v.scene === "river" || v.scene === "trees" || v.scene === "penguins" || v.scene === "walls" || v.scene === "bench" || v.scene === "notes" ? <Caption text={beat.text} voSeconds={beat.voSeconds} /> : null}
       <BeatAudio beat={beat} />
     </AbsoluteFill>
   );
