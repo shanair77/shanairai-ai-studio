@@ -164,9 +164,9 @@ const MiniMap: React.FC<{ ep: Episode }> = ({ ep }) => {
 };
 
 const RightPageHeader: React.FC<{ ep: Episode }> = ({ ep }) => (
-  <div style={{ position: "absolute", left: RIGHT_X, width: RIGHT_W, top: 76, display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: `3px solid ${INK}`, paddingBottom: 10 }}>
-    <div style={{ fontFamily: MARKER, fontSize: ep.series.length > 24 ? 30 : 36, color: INK, whiteSpace: "nowrap" }}>{ep.series}</div>
-    <div style={{ fontFamily: HAND, fontSize: 38, color: RED, whiteSpace: "nowrap" }}>
+  <div style={{ position: "absolute", left: RIGHT_X, width: RIGHT_W, top: 76, display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 28, borderBottom: `3px solid ${INK}`, paddingBottom: 10 }}>
+    <div style={{ fontFamily: MARKER, fontSize: ep.series.length > 24 ? 28 : 36, color: INK, whiteSpace: "nowrap" }}>{ep.series}</div>
+    <div style={{ fontFamily: HAND, fontSize: ep.series.length + ep.country.length > 40 ? 32 : 38, color: RED, whiteSpace: "nowrap" }}>
       Stop {String(ep.number).padStart(2, "0")} · {ep.country}
     </div>
   </div>
