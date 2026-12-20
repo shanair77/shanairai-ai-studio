@@ -214,7 +214,7 @@ export const PACKAGING: Record<string, StoryPackaging> = {
     short: {
       hook: { en: "WHO LIVES UP THERE?!", es: "¿QUIÉN VIVE ARRIBA?" },
       segments: [
-        { scene: "giant", from: 3.2, zoom: 0.85, focusX: 1100 },
+        { scene: "giant", from: 3.2, zoom: 0.7, focusX: 1230 },
         { scene: "grow", from: 3.8, focusX: [700, 900], panAt: [0, 6] },
         { scene: "escape", from: 10, zoom: 0.85, focusX: [760, 820], panAt: [0, 7] },
         { scene: "moral", to: 10.6, zoom: 0.75, focusX: 960 },
