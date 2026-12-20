@@ -72,6 +72,8 @@ const Hook: React.FC<{ text: Localized }> = ({ text }) => {
           fontSize: 132,
           fontWeight: 700,
           lineHeight: 0.98,
+          // Room between letters so the thick outline never fuses them (e.g. "VI" reading as "N").
+          letterSpacing: "0.12em",
           color: "#FFD84A",
           WebkitTextStroke: `16px #3B2C4A`,
           paintOrder: "stroke fill",
