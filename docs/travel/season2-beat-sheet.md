@@ -1,4 +1,4 @@
-# Postcards From... · Season 2: Season Beat Sheet (v1, decisions open)
+# Postcards From... · Season 2: Season Beat Sheet (v2: region chosen)
 
 Season 1 was **Postcards From Africa**: seven stops, Morocco to Cape Town, top to tip of a continent. Season 2 is the channel's second region. This sheet picks the region and the route; each stop then gets its own fact-checked beat sheet, exactly as in Season 1.
 
@@ -13,7 +13,9 @@ Season 1 was **Postcards From Africa**: seven stops, Morocco to Cape Town, top t
 
 ---
 
-## Decision 1: the region
+## Decision 1: the region: **South America (chosen)**
+
+Stop 01 is in production planning: `docs/travel/cartagena-beat-sheet.md`.
 
 ### Option A: Postcards From South America (recommended)
 
@@ -63,6 +65,9 @@ Lisbon → Seville → Barcelona → Provence → the Amalfi Coast → Rome → 
 
 ## Rough budget
 
+*Update: Higgsfield now offers Seedance 2.5 at 480p for free. If it holds up in the journal frame (tested on Cartagena), clips cost nothing and the season drops to roughly 60–80 credits (plates plus any upscales).*
+
+
 Season 1 cost about 55–60 Higgsfield credits per stop (8–9 plates, 3 Kling clips, 1 MiniMax clip) and well under $1 of ElevenLabs per stop. Seven stops: **~400 Higgsfield credits** plus a small retake buffer, and **~$5 of ElevenLabs**.
 
 ## How we'll work (same as Season 1)
@@ -75,6 +80,6 @@ Season 1 cost about 55–60 Higgsfield credits per stop (8–9 plates, 3 Kling c
 
 ## Decisions for you
 
-1. **Region:** **A: South America (recommended)** · B: Japan · C: the Mediterranean.
+1. **Region:** South America (chosen).
 2. **Opener:** **A: 15-second teaser (recommended)** · B: straight into Stop 01.
 3. **Finale:** **A: "Season 2 · Complete" (recommended)** · B: tease Season 3.
