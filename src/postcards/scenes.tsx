@@ -6,7 +6,8 @@
 
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { AFRICA_PATH, HAND, MARKER, MoroccoFlag, proj } from "../styletest/shared";
+import { HAND, MARKER, MoroccoFlag } from "../styletest/shared";
+import { REGIONS, regionOf, type Region } from "./regions";
 import type { Episode, FlagId, TimelinePoint } from "./types";
 
 export const PAPER = "#efe6d2";
@@ -115,8 +116,19 @@ const SouthAfricaFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, bo
   </svg>
 );
 
+/** Colombia's flag: a yellow top half over blue and red bands. */
+const ColombiaFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
+  <svg width={w} height={(w * 2) / 3} viewBox="0 0 60 40" style={{ borderRadius: 4, outline: `3px solid ${border}` }}>
+    <rect width={60} height={20} fill="#fcd116" />
+    <rect y={20} width={60} height={10} fill="#003893" />
+    <rect y={30} width={60} height={10} fill="#ce1126" />
+  </svg>
+);
+
 const OneFlag: React.FC<{ country: FlagId; w?: number; border?: string }> = ({ country, w, border }) =>
-  country === "southafrica" ? (
+  country === "colombia" ? (
+    <ColombiaFlag w={w} border={border} />
+  ) : country === "southafrica" ? (
     <SouthAfricaFlag w={w} border={border} />
   ) : country === "namibia" ? (
     <NamibiaFlag w={w} border={border} />
@@ -606,8 +618,97 @@ export const PenguinsScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   );
 };
 
-/* ------------------------------------------------------------------ Africa map helpers */
-const MapAfrica: React.FC<{ x: number; y: number; scale: number; drawStart?: number; children?: React.ReactNode }> = ({
+/* ------------------------------------------------------------------ hook: walls rising against pirates */
+/** Side view: a port city on the shore, pirate ships sailing past, stone walls rising block by block in
+ *  front of the city, then the ships turning away. */
+export const WallsScene: React.FC<{ ep: Episode }> = ({ ep }) => {
+  const f = useCurrentFrame();
+  const labels = ep.walls ?? { label: "", place: "" };
+  const wash = interpolate(f, [0, 25], [0, 1], clamp);
+  const shore = 960;
+  // Skyline: [x, width, height, colour, dome?]
+  const buildings: [number, number, number, string, boolean][] = [
+    [90, 120, 120, "#f2c14e", false], [205, 90, 170, "#d9774b", false], [290, 70, 250, "#f6e7c8", true],
+    [355, 140, 130, "#5b8bd0", false], [490, 110, 190, "#e8a0b4", false], [595, 80, 300, "#f6e7c8", true],
+    [670, 150, 140, "#f2c14e", false], [815, 100, 175, "#d9774b", false], [910, 90, 120, "#7fb08a", false],
+  ];
+  const segments = 9;
+  const ships = [
+    { y: 1120, s: 1.25, speed: 2.6, phase: 0, dir: 1 },
+    { y: 1260, s: 1.6, speed: -2.1, phase: 820, dir: -1 },
+    { y: 1040, s: 0.9, speed: 1.6, phase: 420, dir: 1 },
+  ];
+  const away = interpolate(f, [140, 185], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
+  const done = 150;
+  return (
+    <Paper>
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
+        <rect x={0} y={420} width={1080} height={shore - 420} fill="#9fd0e6" opacity={wash * 0.75} />
+        <rect x={0} y={shore} width={1080} height={1410 - shore} fill="#2f8fb0" opacity={wash * 0.85} />
+        {[[80, 1080, 330], [430, 1180, 700], [720, 1060, 1000], [150, 1330, 520], [600, 1370, 950]].map(([x1, y, x2], i) => (
+          <path key={i} d={`M ${x1} ${y} Q ${(x1 + x2) / 2} ${y - 12} ${x2} ${y}`} fill="none" stroke="#d6eef2" strokeWidth={4} strokeLinecap="round" opacity={wash * 0.7} />
+        ))}
+        {/* The old town's skyline, drawn in by the pen. */}
+        {buildings.map(([x, w, h, c, dome], i) => {
+          const top = shore - 40 - h;
+          const d = dome
+            ? `M ${x} ${shore - 40} L ${x} ${top + 40} Q ${x + w / 2} ${top - 30} ${x + w} ${top + 40} L ${x + w} ${shore - 40}`
+            : `M ${x} ${shore - 40} L ${x} ${top} L ${x + w} ${top} L ${x + w} ${shore - 40}`;
+          return (
+            <g key={i}>
+              <path d={`${d} Z`} fill={c} opacity={wash} />
+              <path d={d} fill="none" stroke={INK} strokeWidth={4} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 4 + i * 3, 30 + i * 3)} />
+              {!dome && h > 150 ? <rect x={x + w / 2 - 14} y={top + 30} width={28} height={36} fill={INK} opacity={wash * 0.5} /> : null}
+            </g>
+          );
+        })}
+        <rect x={0} y={shore - 44} width={1080} height={48} fill="#e9d6a8" opacity={wash} />
+        {/* The walls, rising segment by segment in front of the city. */}
+        {Array.from({ length: segments }, (_, i) => {
+          const w = 1080 / segments;
+          const x = i * w;
+          const h = interpolate(f, [55 + i * 7, 75 + i * 7], [0, 120], { ...clamp, easing: Easing.out(Easing.back(1.4)) });
+          const top = shore - h;
+          const merlons = [0, 1, 2].map((k) => `M ${x + 10 + k * (w / 3)} ${top} l 0 -22 l ${w / 3 - 20} 0 l 0 22`).join(" ");
+          return (
+            <g key={i} opacity={h > 1 ? 1 : 0}>
+              <rect x={x} y={top} width={w + 1} height={h} fill="#cdb48a" stroke={INK} strokeWidth={4} />
+              {h > 40 ? <path d={merlons} fill="#cdb48a" stroke={INK} strokeWidth={4} strokeLinejoin="round" /> : null}
+              {h > 60 ? <path d={`M ${x} ${top + 45} L ${x + w} ${top + 45} M ${x} ${top + 85} L ${x + w} ${top + 85} M ${x + w / 2} ${top} L ${x + w / 2} ${top + 45} M ${x + w / 4} ${top + 45} L ${x + w / 4} ${top + 85}`} stroke="#a88f66" strokeWidth={3} /> : null}
+            </g>
+          );
+        })}
+        {/* Pirate ships sailing past, then turning away once the walls are up. */}
+        {ships.map((sh, i) => {
+          const x = ((((sh.phase + f * sh.speed * 4) % 1400) + 1400) % 1400) - 160;
+          const bob = Math.sin(f * 0.12 + i) * 6;
+          const leave = away * 260 * (i % 2 ? -1 : 1);
+          return (
+            <g key={i} transform={`translate(${x + leave} ${sh.y + bob}) scale(${sh.s * sh.dir} ${sh.s})`} opacity={wash * (1 - away * 0.8)}>
+              <path d="M -60 0 L 60 0 L 45 22 L -45 22 Z" fill="#6b4a2e" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              <line x1={0} y1={0} x2={0} y2={-95} stroke={INK} strokeWidth={4} />
+              <path d="M 4 -88 Q 40 -60 4 -30 Z M -4 -80 Q -42 -55 -4 -12 Z" fill="#f6efe0" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              <path d="M 0 -95 L 24 -100 L 0 -110 Z" fill="#1d1a17" />
+            </g>
+          );
+        })}
+      </svg>
+      <div style={{ position: "absolute", top: 180, left: 0, right: 0, textAlign: "center" }}>
+        <div style={{ fontFamily: MARKER, fontSize: 100, color: RED, opacity: interpolate(f, [done, done + 12], [0, 1], clamp), translate: `0 ${interpolate(f, [done, done + 12], [20, 0], clamp)}px` }}>
+          {labels.label}
+        </div>
+        <div style={{ fontFamily: HAND, fontSize: 64, color: INK, opacity: interpolate(f, [done + 8, done + 20], [0, 1], clamp) }}>{labels.place}</div>
+      </div>
+    </Paper>
+  );
+};
+
+/* ------------------------------------------------------------------ season map helpers */
+/** The region the map being drawn belongs to, so pins and routes inside it use its projection. */
+const RegionContext = React.createContext<Region>(REGIONS.africa);
+
+const MapRegion: React.FC<{ region: Region; x: number; y: number; scale: number; drawStart?: number; children?: React.ReactNode }> = ({
+  region,
   x,
   y,
   scale,
@@ -617,9 +718,9 @@ const MapAfrica: React.FC<{ x: number; y: number; scale: number; drawStart?: num
   const f = useCurrentFrame();
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>
-      <path d={AFRICA_PATH} fill="#e2b874" opacity={interpolate(f, [drawStart + 20, drawStart + 45], [0, 0.65], clamp)} />
+      <path d={region.path} fill="#e2b874" opacity={interpolate(f, [drawStart + 20, drawStart + 45], [0, 0.65], clamp)} />
       <path
-        d={AFRICA_PATH}
+        d={region.path}
         fill="none"
         stroke={INK}
         strokeWidth={1.6}
@@ -628,14 +729,14 @@ const MapAfrica: React.FC<{ x: number; y: number; scale: number; drawStart?: num
         strokeDasharray={1}
         strokeDashoffset={draw(f, drawStart, drawStart + 40)}
       />
-      {children}
+      <RegionContext.Provider value={region}>{children}</RegionContext.Provider>
     </g>
   );
 };
 
 const Pin: React.FC<{ lonLat: [number, number]; appear: number; color?: string }> = ({ lonLat, appear, color = RED }) => {
   const f = useCurrentFrame();
-  const p = proj(lonLat[0], lonLat[1]);
+  const p = React.useContext(RegionContext).proj(lonLat[0], lonLat[1]);
   const pulse = ((f - appear) % 40) / 40;
   const o = interpolate(f, [appear, appear + 8], [0, 1], clamp);
   return (
@@ -648,6 +749,7 @@ const Pin: React.FC<{ lonLat: [number, number]; appear: number; color?: string }
 
 /** The season so far: dashed line through every earlier stop and grey pins on each. */
 const SeasonRoute: React.FC<{ stops: [number, number][] }> = ({ stops }) => {
+  const { proj } = React.useContext(RegionContext);
   if (stops.length < 2) return stops.length === 1 ? <Pin lonLat={stops[0]} appear={0} color="#7a7a7a" /> : null;
   const pts = stops.map(([lo, la]) => proj(lo, la));
   const d = pts.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `Q ${(pts[i - 1].x + p.x) / 2} ${Math.min(pts[i - 1].y, p.y) - 26} ${p.x} ${p.y}`)).join(" ");
@@ -714,14 +816,14 @@ export const TitleScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   return (
     <Paper>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
-        <MapAfrica x={190} y={560} scale={3.5}>
+        <MapRegion region={regionOf(ep)} x={190} y={560} scale={3.5}>
           <SeasonRoute stops={[...ep.route, ep.pin]} />
           <Pin lonLat={ep.pin} appear={45} />
-        </MapAfrica>
+        </MapRegion>
       </svg>
       <div style={{ position: "absolute", top: 170, left: 0, right: 0, textAlign: "center", opacity: titleIn, translate: `0 ${(1 - titleIn) * 30}px` }}>
         <div style={{ fontFamily: MARKER, fontSize: 92, color: INK, lineHeight: 1.05 }}>Postcards</div>
-        <div style={{ fontFamily: HAND, fontSize: 64, color: RED }}>from Africa</div>
+        <div style={{ fontFamily: HAND, fontSize: 64, color: RED }}>from {regionOf(ep).name}</div>
       </div>
       <div
         style={{
@@ -741,7 +843,7 @@ export const TitleScene: React.FC<{ ep: Episode }> = ({ ep }) => {
           Stop {stop} · {ep.country}
         </div>
       </div>
-      <Stamp at={Math.round(4.4 * fps)} line1="★ STAMPED ★" line2={ep.country.toUpperCase()} line3={`STOP ${stop} · AFRICA`} x={700} y={1540} />
+      <Stamp at={Math.round(4.4 * fps)} line1="★ STAMPED ★" line2={ep.country.toUpperCase()} line3={`STOP ${stop} · ${regionOf(ep).stamp}`} x={700} y={1540} />
     </Paper>
   );
 };
@@ -792,6 +894,7 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (!ep.next) return <FinaleScene ep={ep} />;
+  const { proj } = regionOf(ep);
   const a = proj(ep.pin[0], ep.pin[1]);
   const b = proj(ep.next.pin[0], ep.next.pin[1]);
   const route = `M ${a.x} ${a.y} Q ${(a.x + b.x) / 2} ${Math.min(a.y, b.y) - 26} ${b.x} ${b.y}`;
@@ -800,13 +903,13 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   return (
     <Paper>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
-        <MapAfrica x={190} y={560} scale={3.5} drawStart={-60}>
+        <MapRegion region={regionOf(ep)} x={190} y={560} scale={3.5} drawStart={-60}>
           <SeasonRoute stops={[...ep.route, ep.pin]} />
           <path d={route} fill="none" stroke={RED} strokeWidth={1.6} strokeDasharray="4 3" opacity={0.9} />
           <path d={route} fill="none" stroke={PAPER} strokeWidth={3} pathLength={1} strokeDasharray={1} strokeDashoffset={routeDraw - 1} />
           <Pin lonLat={ep.pin} appear={0} color="#7a7a7a" />
           <Pin lonLat={ep.next.pin} appear={52} />
-          <g transform={`translate(${ep.next.doodle === "waterfall" ? b.x - 34 : b.x + 4} ${ep.next.doodle === "waterfall" ? b.y - 20 : b.y - 22})`} opacity={interpolate(f, [55, 70], [0, 1], clamp)}>
+          <g transform={`translate(${ep.next.doodle === "waterfall" || ep.next.doodle === "tortoise" ? b.x - 34 : b.x + 4} ${ep.next.doodle === "waterfall" || ep.next.doodle === "tortoise" ? b.y - 20 : b.y - 22})`} opacity={interpolate(f, [55, 70], [0, 1], clamp)}>
             {ep.next.doodle === "pyramids" ? (
               <path d="M 0 14 L 9 0 L 18 14 Z M 12 14 L 19 4 L 26 14 Z" fill="#e2b874" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
             ) : ep.next.doodle === "tablemountain" ? (
@@ -817,6 +920,13 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
               <>
                 <path d="M 2 2 Q 8 6 10 10 M 10 10 Q 6 14 1 16 M 10 10 Q 12 15 10 19 M 10 10 Q 16 13 22 14 M 10 10 Q 15 7 21 6" fill="none" stroke="#5b9bd5" strokeWidth={1.4} strokeLinecap="round" />
                 <path d="M 15 18 L 15 12 M 17 18 L 18 11 M 19 18 L 21 13" stroke="#5f8f3a" strokeWidth={0.9} strokeLinecap="round" />
+              </>
+            ) : ep.next.doodle === "tortoise" ? (
+              <>
+                <path d="M 3 13 Q 4 3 12 3 Q 20 3 21 13 Z" fill="#8a7a4a" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
+                <path d="M 8 5 L 8 13 M 12 3 L 12 13 M 16 5 L 16 13 M 4 9 L 20 9" stroke={INK} strokeWidth={0.5} />
+                <path d="M 21 11 Q 24 8 26 9 Q 27 11 24 12 Z" fill="#a89a6a" stroke={INK} strokeWidth={0.8} strokeLinejoin="round" />
+                <path d="M 6 13 L 6 16 M 17 13 L 17 16" stroke={INK} strokeWidth={1.6} strokeLinecap="round" />
               </>
             ) : ep.next.doodle === "waterfall" ? (
               <>
@@ -832,7 +942,7 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
               </>
             )}
           </g>
-        </MapAfrica>
+        </MapRegion>
       </svg>
       <div style={{ position: "absolute", top: 210, left: 0, right: 0, textAlign: "center", opacity: interpolate(f, [5, 20], [0, 1], clamp) }}>
         <div style={{ fontFamily: HAND, fontSize: 64, color: INK }}>Next stop</div>
@@ -841,7 +951,7 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
       <div style={{ position: "absolute", top: 1400, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: 56, color: INK, opacity: interpolate(f, [60, 75], [0, 1], clamp) }}>
         {ep.series} · Stop {next}
       </div>
-      <Stamp at={Math.round(3.2 * fps)} line1="★ VISITED ★" line2={ep.country.toUpperCase()} line3={`STOP ${String(ep.number).padStart(2, "0")} · AFRICA`} x={390} y={1530} rotate={10} />
+      <Stamp at={Math.round(3.2 * fps)} line1="★ VISITED ★" line2={ep.country.toUpperCase()} line3={`STOP ${String(ep.number).padStart(2, "0")} · ${regionOf(ep).stamp}`} x={390} y={1530} rotate={10} />
     </Paper>
   );
 };
@@ -852,7 +962,7 @@ export const FinaleScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   const f = useCurrentFrame();
   const { fps } = useVideoConfig();
   const stops = [...ep.route, ep.pin];
-  const pts = stops.map(([lo, la]) => proj(lo, la));
+  const pts = stops.map(([lo, la]) => regionOf(ep).proj(lo, la));
   const d = pts.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `Q ${(pts[i - 1].x + p.x) / 2} ${Math.min(pts[i - 1].y, p.y) - 26} ${p.x} ${p.y}`)).join(" ");
   const start = 20;
   const step = 16;
@@ -861,22 +971,22 @@ export const FinaleScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   return (
     <Paper>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
-        <MapAfrica x={190} y={560} scale={3.5} drawStart={-60}>
+        <MapRegion region={regionOf(ep)} x={190} y={560} scale={3.5} drawStart={-60}>
           <path d={d} fill="none" stroke={RED} strokeWidth={1.8} strokeDasharray="4 3" />
           <path d={d} fill="none" stroke={PAPER} strokeWidth={3.4} pathLength={1} strokeDasharray={1} strokeDashoffset={interpolate(f, [start, end], [0, -1], clamp)} />
           {stops.map((s, i) => (
             <Pin key={i} lonLat={s} appear={start + i * step} />
           ))}
-        </MapAfrica>
+        </MapRegion>
       </svg>
       <div style={{ position: "absolute", top: 190, left: 0, right: 0, textAlign: "center", opacity: interpolate(f, [5, 20], [0, 1], clamp) }}>
         <div style={{ fontFamily: HAND, fontSize: 64, color: INK }}>That's a wrap on</div>
         <div style={{ fontFamily: MARKER, fontSize: 120, color: RED, lineHeight: 1.05 }}>Season {season}</div>
       </div>
       <div style={{ position: "absolute", top: 1400, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: 56, color: INK, opacity: interpolate(f, [end, end + 15], [0, 1], clamp) }}>
-        {stops.length} stops across Africa
+        {stops.length} stops across {regionOf(ep).name}
       </div>
-      <Stamp at={Math.round(5.2 * fps)} line1={`★ SEASON ${season} ★`} line2="COMPLETE" line2Size={44} line3={`${stops.length} STOPS · AFRICA`} x={390} y={1530} rotate={-8} />
+      <Stamp at={Math.round(5.2 * fps)} line1={`★ SEASON ${season} ★`} line2="COMPLETE" line2Size={44} line3={`${stops.length} STOPS · ${regionOf(ep).stamp}`} x={390} y={1530} rotate={-8} />
     </Paper>
   );
 };

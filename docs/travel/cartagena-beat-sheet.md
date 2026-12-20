@@ -127,3 +127,13 @@ Season choices still open from the season plan: the **15-second Uyuni teaser** b
 | Best time December–April (dry, busiest); currency peso (COP); Spanish | Verified | [Rough Guides](https://roughguides.com/colombia/cartagena-caribbean), [Wikipedia: Colombian peso](https://Www.Wikipedia.org/wiki/Colombian_peso) |
 
 **Left out on purpose:** an exact wall length (sources give 11–13 km); "the largest fortress" as a flat fact; Gabriel García Márquez's links to the city (not confirmed in this check; could be added after a proper check); Palenque's municipality referendum (postponed in late 2025, status unclear).
+
+---
+
+## As produced (v1 render)
+
+- **Picks:** walls hook · Palenque History card on the palenqueras beat · "Next stop: the Galápagos" (tortoise doodle on the next-stop map).
+- **Runtime:** 95.8 s Short (`PostcardsCartagena`); Season 2 journal (`PostcardsSeason2`) 109.8 s with one stop so far.
+- **Clips:** walls, balconies, sunset on Kling (5 s each); Rosario reef on MiniMax (6 s). Castillo, palenquera, Getsemaní and arepa are painted plates.
+- **Seedance note:** through the Higgsfield connector, Seedance 2.5 at 480p is still charged (15 credits a clip), and the free-generation option is rejected for it. Kling at 720p was cheaper (12.5), so we used Kling.
+- **Engine:** episodes now name a `map` region (`src/postcards/regions.ts`); Season 2 draws South America. Journal header, long notes and end-card title shrink to fit longer series names.

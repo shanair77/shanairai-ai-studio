@@ -5,6 +5,7 @@
  */
 
 import { CAPE_TOWN } from "./cape-town";
+import { CARTAGENA } from "./cartagena";
 import { EGYPT } from "./egypt";
 import { MOROCCO } from "./morocco";
 import { NAMIBIA } from "./namibia";
@@ -14,3 +15,6 @@ import type { Episode } from "./types";
 import { VICTORIA_FALLS } from "./victoria-falls";
 
 export const SEASON_1: Episode[] = [MOROCCO, EGYPT, TANZANIA, VICTORIA_FALLS, OKAVANGO, NAMIBIA, CAPE_TOWN];
+
+/** Season 2 · Postcards From South America, in travel order (Cartagena → …). */
+export const SEASON_2: Episode[] = [CARTAGENA];

@@ -54,6 +54,8 @@ import {
   OKAVANGO,
   NAMIBIA,
   CAPE_TOWN,
+  CARTAGENA,
+  SEASON_2,
   PostcardsThumbnail,
   PostcardsBanner,
   calculateEpisodeMetadata,
@@ -224,6 +226,26 @@ export const RemotionRoot: React.FC = () => {
         width={1920}
         height={1080}
         defaultProps={{ episodes: SEASON_1 }}
+        calculateMetadata={calculateSeasonMetadata}
+      />
+      <Composition
+        id="PostcardsCartagena"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(CARTAGENA)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: CARTAGENA }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsSeason2"
+        component={PostcardsSeason}
+        durationInFrames={seasonFrames(SEASON_2)}
+        fps={POSTCARDS_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ episodes: SEASON_2 }}
         calculateMetadata={calculateSeasonMetadata}
       />
       <Still

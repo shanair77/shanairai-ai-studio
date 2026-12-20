@@ -6,7 +6,8 @@
 
 import React from "react";
 import { AbsoluteFill, Img, staticFile } from "remotion";
-import { AFRICA_PATH, HAND, MARKER, proj } from "../styletest/shared";
+import { HAND, MARKER } from "../styletest/shared";
+import { regionOf } from "./regions";
 import { INK, PAPER, RED } from "./scenes";
 import type { Episode } from "./types";
 
@@ -29,7 +30,8 @@ const PHOTO_SPOTS = [
 
 export const PostcardsThumbnail: React.FC<ThumbnailProps> = ({ episodes, title, subtitle, photos }) => {
   const last = episodes[episodes.length - 1];
-  const pts = [...last.route, last.pin].map(([lo, la]) => proj(lo, la));
+  const region = regionOf(last);
+  const pts = [...last.route, last.pin].map(([lo, la]) => region.proj(lo, la));
   const d = pts.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `Q ${(pts[i - 1].x + p.x) / 2} ${Math.min(pts[i - 1].y, p.y) - 26} ${p.x} ${p.y}`)).join(" ");
   return (
     <AbsoluteFill style={{ background: PAPER }}>
@@ -53,8 +55,8 @@ export const PostcardsThumbnail: React.FC<ThumbnailProps> = ({ episodes, title, 
         </div>
       ))}
       <svg width={420} height={460} viewBox="-10 -10 220 240" style={{ position: "absolute", left: 640, top: 210 }}>
-        <path d={AFRICA_PATH} fill="#e2b874" opacity={0.75} />
-        <path d={AFRICA_PATH} fill="none" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
+        <path d={region.path} fill="#e2b874" opacity={0.75} />
+        <path d={region.path} fill="none" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
         <path d={d} fill="none" stroke={RED} strokeWidth={2.4} strokeDasharray="5 3" />
         {pts.map((p, i) => (
           <circle key={i} cx={p.x} cy={p.y} r={5.5} fill={RED} stroke={INK} strokeWidth={1.4} />

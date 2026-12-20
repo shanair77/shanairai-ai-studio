@@ -13,7 +13,8 @@
 
 import React from "react";
 import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame, useVideoConfig, type CalculateMetadataFunction } from "remotion";
-import { AFRICA_PATH, HAND, MARKER, proj } from "../styletest/shared";
+import { HAND, MARKER } from "../styletest/shared";
+import { regionOf } from "./regions";
 import {
   AmbientBed,
   BeatAudio,
@@ -28,7 +29,7 @@ import {
   beatFrames,
   episodeFrames,
 } from "./Episode";
-import { FinaleScene, FootprintsScene, HookScene, PenguinsScene, INK, MoonbowScene, RiverScene, TreesScene, NextScene, NotesScene, PAPER, RED, TimelineScene, TitleScene } from "./scenes";
+import { FinaleScene, FootprintsScene, HookScene, PenguinsScene, WallsScene, INK, MoonbowScene, RiverScene, TreesScene, NextScene, NotesScene, PAPER, RED, TimelineScene, TitleScene } from "./scenes";
 import type { Beat, Episode } from "./types";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -120,6 +121,8 @@ const SceneCard: React.FC<{ ep: Episode; scene: Extract<Beat["visual"], { kind: 
           <TreesScene ep={ep} />
         ) : scene === "penguins" ? (
           <PenguinsScene ep={ep} />
+        ) : scene === "walls" ? (
+          <WallsScene ep={ep} />
         ) : scene === "finale" ? (
           <FinaleScene ep={ep} />
         ) : scene === "title" ? (
@@ -141,13 +144,14 @@ const RIGHT_W = W / 2 - 74 - 140;
 
 /** Small Africa map: the season's earlier stops in grey and this stop's pin in red. */
 const MiniMap: React.FC<{ ep: Episode }> = ({ ep }) => {
-  const stops = [...ep.route, ep.pin].map(([lo, la]) => proj(lo, la));
+  const region = regionOf(ep);
+  const stops = [...ep.route, ep.pin].map(([lo, la]) => region.proj(lo, la));
   const d = stops.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `Q ${(stops[i - 1].x + p.x) / 2} ${Math.min(stops[i - 1].y, p.y) - 26} ${p.x} ${p.y}`)).join(" ");
   const here = stops[stops.length - 1];
   return (
     <svg width={230} height={252} viewBox="-10 -10 220 240" style={{ position: "absolute", right: 100, top: 150, rotate: "3deg" }}>
-      <path d={AFRICA_PATH} fill="#e2b874" opacity={0.6} />
-      <path d={AFRICA_PATH} fill="none" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+      <path d={region.path} fill="#e2b874" opacity={0.6} />
+      <path d={region.path} fill="none" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
       {stops.length > 1 ? <path d={d} fill="none" stroke="#7a7a7a" strokeWidth={1.6} strokeDasharray="4 3" /> : null}
       {stops.slice(0, -1).map((p, i) => (
         <circle key={i} cx={p.x} cy={p.y} r={4} fill="#7a7a7a" stroke={INK} strokeWidth={1} />
@@ -159,8 +163,8 @@ const MiniMap: React.FC<{ ep: Episode }> = ({ ep }) => {
 
 const RightPageHeader: React.FC<{ ep: Episode }> = ({ ep }) => (
   <div style={{ position: "absolute", left: RIGHT_X, width: RIGHT_W, top: 76, display: "flex", justifyContent: "space-between", alignItems: "baseline", borderBottom: `3px solid ${INK}`, paddingBottom: 10 }}>
-    <div style={{ fontFamily: MARKER, fontSize: 36, color: INK }}>{ep.series}</div>
-    <div style={{ fontFamily: HAND, fontSize: 38, color: RED }}>
+    <div style={{ fontFamily: MARKER, fontSize: ep.series.length > 24 ? 30 : 36, color: INK, whiteSpace: "nowrap" }}>{ep.series}</div>
+    <div style={{ fontFamily: HAND, fontSize: 38, color: RED, whiteSpace: "nowrap" }}>
       Stop {String(ep.number).padStart(2, "0")} · {ep.country}
     </div>
   </div>
@@ -181,13 +185,15 @@ const JournalNote: React.FC<{ label: string; text: string }> = ({ label, text })
   const { fps } = useVideoConfig();
   const at = Math.round(1.3 * fps);
   const o = interpolate(f, [at, at + 12], [0, 1], clamp);
+  /** Long notes (e.g. History cards) get a wider sticky and smaller writing so they stay clear of the narration lines. */
+  const long = text.length > 130;
   return (
     <div
       style={{
         position: "absolute",
         left: RIGHT_X + 10,
         top: 330,
-        width: 560,
+        width: long ? 640 : 560,
         padding: "20px 28px 24px",
         background: "#fff3c4",
         boxShadow: "4px 7px 16px rgba(0,0,0,0.22)",
@@ -198,7 +204,7 @@ const JournalNote: React.FC<{ label: string; text: string }> = ({ label, text })
     >
       <Tape style={{ top: -20, left: 190, width: 150, height: 40, rotate: "3deg" }} />
       <div style={{ fontFamily: MARKER, fontSize: 28, color: RED, letterSpacing: 1, marginBottom: 6 }}>{label.toUpperCase()}</div>
-      <div style={{ fontFamily: HAND, fontSize: 38, color: INK, lineHeight: 1.18 }}>{text}</div>
+      <div style={{ fontFamily: HAND, fontSize: long ? 31 : 38, color: INK, lineHeight: 1.18 }}>{text}</div>
     </div>
   );
 };
@@ -282,11 +288,12 @@ export const JournalEpisode: React.FC<{ episode: Episode }> = ({ episode }) => {
 const EndCard: React.FC<{ episodes: Episode[] }> = ({ episodes }) => {
   const f = useCurrentFrame();
   const last = episodes[episodes.length - 1];
-  const stops = [...last.route, last.pin].map(([lo, la]) => proj(lo, la));
+  const region = regionOf(last);
+  const stops = [...last.route, last.pin].map(([lo, la]) => region.proj(lo, la));
   const d = stops.map((p, i) => (i === 0 ? `M ${p.x} ${p.y}` : `Q ${(stops[i - 1].x + p.x) / 2} ${Math.min(stops[i - 1].y, p.y) - 26} ${p.x} ${p.y}`)).join(" ");
   const here = stops[stops.length - 1];
   // A season that ends on its finale has no next stop to tease.
-  const nextPin = last.next ? proj(last.next.pin[0], last.next.pin[1]) : null;
+  const nextPin = last.next ? region.proj(last.next.pin[0], last.next.pin[1]) : null;
   const nextD = nextPin ? `M ${here.x} ${here.y} Q ${(here.x + nextPin.x) / 2} ${Math.min(here.y, nextPin.y) - 26} ${nextPin.x} ${nextPin.y}` : null;
   const draw = interpolate(f, [10, 70], [1, 0], { ...clamp, easing: Easing.inOut(Easing.cubic) });
   const o = interpolate(f, [0, 15], [0, 1], clamp);
@@ -294,12 +301,12 @@ const EndCard: React.FC<{ episodes: Episode[] }> = ({ episodes }) => {
   return (
     <AbsoluteFill style={{ opacity: o }}>
       <div style={{ position: "absolute", left: 74, width: W / 2 - 74, top: 90, textAlign: "center" }}>
-        <div style={{ fontFamily: MARKER, fontSize: 70, color: INK }}>{last.series}</div>
+        <div style={{ fontFamily: MARKER, fontSize: last.series.length > 24 ? 50 : 70, color: INK, whiteSpace: "nowrap" }}>{last.series}</div>
         <div style={{ fontFamily: HAND, fontSize: episodes.length > 6 ? 38 : 46, color: RED, padding: "0 40px" }}>{episodes.map((e) => e.country).join(" · ")}</div>
       </div>
       <svg width={660} height={720} viewBox="-10 -10 220 240" style={{ position: "absolute", left: LEFT_CX - 330, top: episodes.length > 6 ? 300 : 260 }}>
-        <path d={AFRICA_PATH} fill="#e2b874" opacity={0.65} />
-        <path d={AFRICA_PATH} fill="none" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
+        <path d={region.path} fill="#e2b874" opacity={0.65} />
+        <path d={region.path} fill="none" stroke={INK} strokeWidth={1.4} strokeLinejoin="round" />
         <path d={d} fill="none" stroke={RED} strokeWidth={1.4} strokeDasharray="4 3" />
         <path d={d} fill="none" stroke={PAPER} strokeWidth={3} pathLength={1} strokeDasharray={1} strokeDashoffset={draw - 1} />
         {nextD ? <path d={nextD} fill="none" stroke="#7a7a7a" strokeWidth={1.2} strokeDasharray="2 3" opacity={interpolate(f, [70, 85], [0, 1], clamp)} /> : null}
