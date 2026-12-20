@@ -4,7 +4,7 @@
  *   pastel  the original soft bedtime look (no change)
  *   bright  "bright pastel": livelier colour and a soft ink outline round characters and props
  *   bold    near-cartoon: strong colour and a thicker outline
- *   storybook  "storybook bright" (prototype): deepens pale fills into rich mid-tones with a tone
+ *   storybook  "storybook bright" (the default): deepens pale fills into rich mid-tones with a tone
  *              curve (whites stay white, so it never goes muddy), plus a firmer outline
  *
  * A look is applied as a layer over a scene, so every story (old and new) can switch without
@@ -19,7 +19,7 @@ import { AbsoluteFill } from "remotion";
 export type LookName = "pastel" | "bright" | "bold" | "storybook";
 
 /** The look new videos use unless a composition is given another. */
-export const DEFAULT_LOOK: LookName = "bright"; // owner chose "bright pastel" on 2026-12-03
+export const DEFAULT_LOOK: LookName = "storybook"; // owner chose "storybook bright" on 2026-12-20 (was "bright" from 2026-12-03)
 
 type LookSpec = { filter: string; outline: { width: number; color: string } | null };
 

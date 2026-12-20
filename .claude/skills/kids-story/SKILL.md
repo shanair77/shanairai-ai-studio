@@ -89,10 +89,11 @@ python3 scripts/mouse-music.py public/kids/<slug>/music.wav --transpose <-3..4> 
 ffmpeg -v error -y -i public/kids/<slug>/music.wav -c:a libmp3lame -b:a 160k public/kids/<slug>/music.mp3 && rm public/kids/<slug>/music.wav
 ```
 
-## Look (house style since 2026-12-03)
+## Look (house style; storybook bright since 2026-12-20)
 
-Videos render in the **"bright pastel"** look (`DEFAULT_LOOK` in `src/kids/kit/look.tsx`): the kit
-lifts colour and draws a soft ink outline round everything positioned with `place()`. So:
+Videos render in the **"storybook bright"** look (`DEFAULT_LOOK` in `src/kids/kit/look.tsx`, chosen
+by the owner on 2026-12-20): the kit deepens pale fills into rich mid-tones (whites stay white) and
+draws an ink outline round everything positioned with `place()`. So:
 position every character and prop with `place()` (that is what gets the outline), keep
 backgrounds as plain shapes (no outline), give characters big, readable eyes and clear
 expressions (surprised, happy, sleepy) that read at phone size, and prefer clear mid-tone
