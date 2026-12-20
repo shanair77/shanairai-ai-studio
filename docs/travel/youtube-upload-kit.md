@@ -212,3 +212,14 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 - **All seven Shorts' descriptions now link to it** ("Watch the full Season 1, Morocco to Cape Town: https://youtu.be/gNx7MeZxVXg"), updated with the "Postcards From... → Update video text" scenario (Make 7421498), which rewrites title, description and tags together, so always send all three.
 
 **Hosting lesson (Higgsfield):** after an upload is confirmed with Higgsfield, the original file soon stops being downloadable in full ("Forbidden"/AccessDenied), though partial requests may still be answered from cache. Hand the link to Make **right after the upload, before confirming it**; check with a full request (`curl -I` → 200), not a partial one.
+
+---
+
+## Season 2 · Postcards From South America
+
+| Short | Video | Posted |
+|---|---|---|
+| 01 · Cartagena | https://youtu.be/Us8lP8CF6Dk | December 20, 2026 (public immediately, through Make 7322141) |
+
+- **01 · Cartagena.** Title: "This city spent 200 years walling itself in · Cartagena | Postcards From South America 01". Upload copy `out/youtube/PostcardsFrom-SouthAmerica01.mp4` (the 57 MB phone encode; the 139 MB master is over Make's 100 MB limit). Hosted at `https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/405e2d05-b182-4a3f-9081-e519a5c51bb4.mp4`. Make returned channel `UCjkwpeYCOsOf7zsWbgkSKOA`, public, not made for kids, tags intact.
+- Add a "Full Season 2" line to the description once the Season 2 video is up.
