@@ -232,7 +232,7 @@ export const PACKAGING: Record<string, StoryPackaging> = {
       segments: [
         { scene: "grow", from: 5.8, zoom: 1, focusX: [560, 1050], panAt: [4.6, 5.8] },
         { scene: "share", from: 0.3, zoom: 1, focusX: [1250, 800], panAt: [8, 10] },
-        { scene: "together", from: 8, to: 14.5, zoom: 0.85, focusX: 960 },
+        { scene: "together", from: 8, to: 14, zoom: 0.85, focusX: 960 },
         { scene: "moral", to: 10.5, zoom: 0.75, focusX: 960 },
       ],
     },
