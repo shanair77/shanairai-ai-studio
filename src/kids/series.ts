@@ -19,6 +19,7 @@ import { NORTH_WIND_SUN_COMPONENTS } from "./stories/north-wind-sun";
 import { HANSEL_GRETEL_COMPONENTS } from "./stories/hansel-gretel";
 import { FOX_STORK_COMPONENTS } from "./stories/fox-stork";
 import { JACK_BEANSTALK_COMPONENTS } from "./stories/jack-beanstalk";
+import { LITTLE_RED_HEN_COMPONENTS } from "./stories/little-red-hen";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -218,6 +219,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "grow", from: 3.8, focusX: [700, 900], panAt: [0, 6] },
         { scene: "escape", from: 10, zoom: 0.85, focusX: [760, 820], panAt: [0, 7] },
         { scene: "moral", to: 10.6, zoom: 0.75, focusX: 960 },
+      ],
+    },
+  },
+  LittleRedHenStory: {
+    title: { en: "The Little Red Hen (2026 Edition)", es: "La Gallinita Roja (Edición 2026)" },
+    components: LITTLE_RED_HEN_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/little-red-hen/music.mp3",
+    playlist: "fables",
+    short: {
+      hook: { en: "WHO WILL HELP?!", es: "¿QUIÉN AYUDA?" },
+      segments: [
+        { scene: "grow", from: 5.8, zoom: 1, focusX: [560, 1050], panAt: [4.6, 5.8] },
+        { scene: "share", from: 0.3, zoom: 1, focusX: [1250, 800], panAt: [8, 10] },
+        { scene: "together", from: 8, to: 14.5, zoom: 0.85, focusX: 960 },
+        { scene: "moral", to: 10.5, zoom: 0.75, focusX: 960 },
       ],
     },
   },

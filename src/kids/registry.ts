@@ -32,6 +32,8 @@ import { FoxStorkStory, FoxStorkThumbnail, defaultFoxStorkStoryProps } from "./s
 import { SCENES as FOX_STORK_SCENES } from "./stories/fox-stork/story";
 import { JackBeanstalkStory, JackBeanstalkThumbnail, defaultJackBeanstalkStoryProps } from "./stories/jack-beanstalk";
 import { SCENES as JACK_BEANSTALK_SCENES } from "./stories/jack-beanstalk/story";
+import { LittleRedHenStory, LittleRedHenThumbnail, defaultLittleRedHenStoryProps } from "./stories/little-red-hen";
+import { SCENES as LITTLE_RED_HEN_SCENES } from "./stories/little-red-hen/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -147,5 +149,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultJackBeanstalkStoryProps,
     scenes: JACK_BEANSTALK_SCENES,
     Thumbnail: JackBeanstalkThumbnail,
+  },
+  {
+    id: "LittleRedHenStory",
+    title: "The Little Red Hen",
+    component: LittleRedHenStory,
+    defaultProps: defaultLittleRedHenStoryProps,
+    scenes: LITTLE_RED_HEN_SCENES,
+    Thumbnail: LittleRedHenThumbnail,
   },
 ];
