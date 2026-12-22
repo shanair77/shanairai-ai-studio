@@ -9,6 +9,7 @@ export { NAMIBIA } from "./namibia";
 export { CAPE_TOWN } from "./cape-town";
 export { CARTAGENA } from "./cartagena";
 export { GALAPAGOS } from "./galapagos";
+export { MACHUPICCHU } from "./machupicchu";
 export { PostcardsSeason, calculateSeasonMetadata, seasonChapters, seasonFrames, END_CARD_SECONDS } from "./Journal";
 export type { SeasonProps } from "./Journal";
 export { SEASON_1, SEASON_2 } from "./seasons";

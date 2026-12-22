@@ -56,6 +56,7 @@ import {
   CAPE_TOWN,
   CARTAGENA,
   GALAPAGOS,
+  MACHUPICCHU,
   SEASON_2,
   PostcardsThumbnail,
   PostcardsBanner,
@@ -247,6 +248,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ episode: GALAPAGOS }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsMachuPicchu"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(MACHUPICCHU)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: MACHUPICCHU }}
         calculateMetadata={calculateEpisodeMetadata}
       />
       <Composition

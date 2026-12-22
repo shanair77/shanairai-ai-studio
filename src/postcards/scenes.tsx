@@ -137,8 +137,19 @@ const EcuadorFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border
   </svg>
 );
 
+/** Peru's civil flag: red, white and red vertical bands. */
+const PeruFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
+  <svg width={w} height={(w * 2) / 3} viewBox="0 0 60 40" style={{ borderRadius: 4, outline: `3px solid ${border}` }}>
+    <rect width={60} height={40} fill="#ffffff" />
+    <rect width={20} height={40} fill="#d91023" />
+    <rect x={40} width={20} height={40} fill="#d91023" />
+  </svg>
+);
+
 const OneFlag: React.FC<{ country: FlagId; w?: number; border?: string }> = ({ country, w, border }) =>
-  country === "ecuador" ? (
+  country === "peru" ? (
+    <PeruFlag w={w} border={border} />
+  ) : country === "ecuador" ? (
     <EcuadorFlag w={w} border={border} />
   ) : country === "colombia" ? (
     <ColombiaFlag w={w} border={border} />
@@ -797,6 +808,63 @@ export const BenchScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   );
 };
 
+/* ------------------------------------------------------------------ hook: clouds part over a hidden city */
+/** A pen draws a mountain ridge; the painting washes in behind thick clouds, which drift apart to show the city. */
+export const CloudsScene: React.FC<{ ep: Episode }> = ({ ep }) => {
+  const f = useCurrentFrame();
+  const labels = ep.clouds ?? { label: "", place: "", image: "" };
+  const painting = interpolate(f, [24, 55], [0, 1], clamp);
+  const open = interpolate(f, [55, 150], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const cover = interpolate(f, [14, 34], [0, 1], clamp);
+  const done = 125;
+  // [x, y, rx, ry, side]: side -1 drifts left, 1 drifts right.
+  const puffs: [number, number, number, number, number][] = [
+    [330, 830, 330, 150, -1], [760, 800, 320, 140, 1], [200, 1010, 340, 170, -1], [850, 1030, 340, 170, 1],
+    [470, 960, 290, 170, -1], [640, 1110, 320, 180, 1], [360, 1190, 360, 170, -1], [820, 1240, 340, 170, 1],
+    [520, 760, 260, 110, 1], [560, 1300, 380, 150, -1],
+  ];
+  return (
+    <Paper>
+      {labels.image ? (
+        <Img
+          src={staticFile(labels.image)}
+          style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", opacity: painting, scale: `${interpolate(f, [24, 210], [1.08, 1], clamp)}` }}
+        />
+      ) : null}
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
+        <path
+          d="M -20 1180 L 190 940 L 300 745 L 385 850 L 450 790 L 595 515 L 690 700 L 760 810 L 880 870 L 1100 1060"
+          fill="none" stroke={INK} strokeWidth={6} strokeLinejoin="round" strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 0, 34)}
+          opacity={interpolate(f, [34, 55], [1, 0], clamp)}
+        />
+        <defs>
+          <filter id="hook-cloud" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="34" />
+          </filter>
+        </defs>
+        {puffs.map(([x, y, rx, ry, side], i) => (
+          <ellipse
+            key={i}
+            cx={x + side * open * (760 + (i % 3) * 120) + Math.sin(f / 28 + i) * 16}
+            cy={y}
+            rx={rx}
+            ry={ry}
+            fill="#fffdf6"
+            filter="url(#hook-cloud)"
+            opacity={cover * interpolate(open, [0.55, 1], [0.97, 0.45], clamp)}
+          />
+        ))}
+      </svg>
+      <div style={{ position: "absolute", top: 170, left: 0, right: 0, textAlign: "center" }}>
+        <div style={{ fontFamily: MARKER, fontSize: 110, color: RED, opacity: interpolate(f, [done, done + 12], [0, 1], clamp), translate: `0 ${interpolate(f, [done, done + 12], [20, 0], clamp)}px` }}>
+          {labels.label}
+        </div>
+        <div style={{ fontFamily: HAND, fontSize: 64, color: INK, opacity: interpolate(f, [done + 8, done + 20], [0, 1], clamp) }}>{labels.place}</div>
+      </div>
+    </Paper>
+  );
+};
+
 /* ------------------------------------------------------------------ season map helpers */
 /** The region the map being drawn belongs to, so pins and routes inside it use its projection. */
 const RegionContext = React.createContext<Region>(REGIONS.africa);
@@ -895,8 +963,8 @@ export const Stamp: React.FC<{ at: number; line1: string; line2: string; line3: 
       }}
     >
       <div style={{ fontSize: 28, letterSpacing: 3 }}>{line1}</div>
-      <div style={{ fontSize: line2Size ?? (line2.length > 9 ? Math.round((56 * 9) / line2.length) : 56), margin: "12px 0" }}>{line2}</div>
-      <div style={{ fontSize: 26, letterSpacing: 2 }}>{line3}</div>
+      <div style={{ fontSize: line2Size ?? (line2.length > 9 ? Math.round((56 * 6.4) / line2.length) : 56), margin: "12px 0", whiteSpace: "nowrap" }}>{line2}</div>
+      <div style={{ fontSize: line3.length > 17 ? 19 : 26, letterSpacing: line3.length > 17 ? 1 : 2, whiteSpace: "nowrap" }}>{line3}</div>
     </div>
   );
 };
@@ -1020,6 +1088,12 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
                 <path d="M 0 16 L 5 10 L 9 11 L 14 0 L 19 7 L 24 16 Z" fill="#6f9a52" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
                 <path d="M 3 14 L 10 14 M 4.5 12.5 L 9 12.5 M 15 13 L 21 13" stroke="#e8dcc0" strokeWidth={0.8} strokeLinecap="round" />
               </>
+            ) : ep.next.doodle === "uyuni" ? (
+              <>
+                <path d="M 0 10 L 24 10 L 24 17 L 0 17 Z" fill="#cfe6f2" stroke={INK} strokeWidth={0.6} />
+                <path d="M 5 10 L 10 3 L 15 10 Z M 13 10 L 17 5 L 21 10 Z" fill="#a9857a" stroke={INK} strokeWidth={0.8} strokeLinejoin="round" />
+                <path d="M 5 10 L 10 16 L 15 10 Z M 13 10 L 17 14.5 L 21 10 Z" fill="#a9857a" opacity={0.4} />
+              </>
             ) : ep.next.doodle === "tortoise" ? (
               <>
                 <path d="M 3 13 Q 4 3 12 3 Q 20 3 21 13 Z" fill="#8a7a4a" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
@@ -1045,7 +1119,7 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
       </svg>
       <div style={{ position: "absolute", top: 210, left: 0, right: 0, textAlign: "center", opacity: interpolate(f, [5, 20], [0, 1], clamp) }}>
         <div style={{ fontFamily: HAND, fontSize: 64, color: INK }}>Next stop</div>
-        <div style={{ fontFamily: MARKER, fontSize: 120, color: RED, lineHeight: 1.05 }}>{ep.next.country}</div>
+        <div style={{ fontFamily: MARKER, fontSize: ep.next.country.length > 12 ? 104 : 120, color: RED, lineHeight: 1.05 }}>{ep.next.country}</div>
       </div>
       <div style={{ position: "absolute", top: 1400, left: 0, right: 0, textAlign: "center", fontFamily: HAND, fontSize: 56, color: INK, opacity: interpolate(f, [60, 75], [0, 1], clamp) }}>
         {ep.series} · Stop {next}

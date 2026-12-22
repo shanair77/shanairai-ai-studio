@@ -1,4 +1,4 @@
-# Postcards From South America · Stop 03: Machu Picchu, Peru (Beat Sheet v1)
+# Postcards From South America · Stop 03: Machu Picchu, Peru (Beat Sheet v1, produced)
 
 | | |
 |---|---|
@@ -128,3 +128,11 @@ Every fact below was checked before writing (sources at the end). Where sources 
 - Exact train times and prices: they change often.
 
 ---
+
+## As produced (v1 render)
+
+- **Picks:** clouds-part hook · "Wrong name?" card on the 1911 beat · "Next stop: the Salar de Uyuni" (mirror doodle on the next-stop map).
+- **Runtime:** 91.6 s Short (`PostcardsMachuPicchu`); it joins the Season 2 journal after the Galápagos.
+- **Clips:** train, dawn viewpoint, Sun Gate and clouds over the ruins on Kling (5 s each); llamas on MiniMax (6 s). The stone wall and the 1911 path are painted plates. The Kling clips took about 25 minutes to come back.
+- **Sound:** six ambient beds (wind, train, birdsong, llamas, mountain path, sunset); wind also covers the Sun Gate, and birdsong the stonework.
+- **Engine:** the `clouds` hook scene (pen-drawn ridge, painting revealed behind parting clouds), Peru's flag, the `uyuni` doodle, and tighter passport-stamp text for long place names.

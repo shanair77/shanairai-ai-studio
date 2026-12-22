@@ -33,7 +33,7 @@ export type Visual =
       };
     }
   /** A fully code-drawn scene. */
-  | { kind: "scene"; scene: "hook" | "timeline" | "footprints" | "moonbow" | "river" | "trees" | "penguins" | "walls" | "bench" | "title" | "notes" | "next" | "finale" };
+  | { kind: "scene"; scene: "hook" | "timeline" | "footprints" | "moonbow" | "river" | "trees" | "penguins" | "walls" | "bench" | "clouds" | "title" | "notes" | "next" | "finale" };
 
 export type Sound = { src: string; volume: number; at?: number };
 
@@ -61,7 +61,7 @@ export type Beat = {
 /** A point on the timeline hook. `year` is negative for BC. */
 export type TimelinePoint = { label: string; sub: string; year: number; icon: "pyramid" | "crown" | "moon" };
 
-export type FlagId = "morocco" | "egypt" | "tanzania" | "zambia" | "zimbabwe" | "botswana" | "namibia" | "southafrica" | "colombia" | "ecuador";
+export type FlagId = "morocco" | "egypt" | "tanzania" | "zambia" | "zimbabwe" | "botswana" | "namibia" | "southafrica" | "colombia" | "ecuador" | "peru";
 
 /** The map a season is drawn on (see regions.ts). */
 export type RegionId = "africa" | "southamerica";
@@ -78,7 +78,7 @@ export type Episode = {
   /** [longitude, latitude] of the stop's pin and of the next stop's pin. */
   pin: [number, number];
   /** The next stop, teased by the "next" scene. Leave it out on a season's last stop, which ends on the "finale" scene instead. */
-  next?: { country: string; pin: [number, number]; doodle: "pyramids" | "mountain" | "waterfall" | "delta" | "dunes" | "tablemountain" | "tortoise" | "machupicchu" };
+  next?: { country: string; pin: [number, number]; doodle: "pyramids" | "mountain" | "waterfall" | "delta" | "dunes" | "tablemountain" | "tortoise" | "machupicchu" | "uyuni" };
   /** Pins of the season's earlier stops, oldest first, so the route builds across episodes. */
   route: [number, number][];
   /** Data for the "timeline" hook scene, with brackets between consecutive points. */
@@ -93,6 +93,8 @@ export type Episode = {
   walls?: { label: string; place: string };
   /** Labels for the "bench" hook scene (a sea lion flops onto a harbour bench and falls asleep). */
   bench?: { label: string; place: string };
+  /** The "clouds" hook scene: clouds part to show a painted city (public/-relative image), then the labels are written in. */
+  clouds?: { label: string; place: string; image: string };
   /** Labels for the "penguins" hook scene, written in as the last penguin arrives, and the penguin cut-out (public/-relative PNG) that waddles onto the beach. */
   penguins?: { label: string; place: string; image: string };
   /** Marks a season's last stop: the "finale" scene draws the whole season route and stamps the season complete. */
