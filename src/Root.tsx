@@ -57,6 +57,10 @@ import {
   CARTAGENA,
   GALAPAGOS,
   MACHUPICCHU,
+  UYUNI,
+  PATAGONIA,
+  IGUAZU,
+  ATACAMA,
   SEASON_2,
   PostcardsThumbnail,
   PostcardsBanner,
@@ -258,6 +262,46 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ episode: MACHUPICCHU }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsUyuni"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(UYUNI)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: UYUNI }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsAtacama"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(ATACAMA)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: ATACAMA }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsIguazu"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(IGUAZU)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: IGUAZU }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsPatagonia"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(PATAGONIA)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: PATAGONIA }}
         calculateMetadata={calculateEpisodeMetadata}
       />
       <Composition

@@ -138,6 +138,44 @@ const EcuadorFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border
 );
 
 /** Peru's civil flag: red, white and red vertical bands. */
+const StripeFlag: React.FC<{ w: number; border: string; children: React.ReactNode }> = ({ w, border, children }) => (
+  <svg width={w} height={(w * 2) / 3} viewBox="0 0 90 60" style={{ border: `3px solid ${border}`, borderRadius: 4, display: "block" }}>
+    {children}
+  </svg>
+);
+
+const SouthFlag: React.FC<{ country: "bolivia" | "chile" | "argentina" | "brazil"; w: number; border: string }> = ({ country, w, border }) => (
+  <StripeFlag w={w} border={border}>
+    {country === "bolivia" ? (
+      <>
+        <rect width={90} height={20} fill="#d52b1e" />
+        <rect y={20} width={90} height={20} fill="#f9e300" />
+        <rect y={40} width={90} height={20} fill="#007934" />
+      </>
+    ) : country === "chile" ? (
+      <>
+        <rect width={90} height={30} fill="#ffffff" />
+        <rect y={30} width={90} height={30} fill="#d52b1e" />
+        <rect width={30} height={30} fill="#0039a6" />
+        <path d="M 15 6 L 17 12.4 L 23.6 12.4 L 18.3 16.3 L 20.3 22.6 L 15 18.7 L 9.7 22.6 L 11.7 16.3 L 6.4 12.4 L 13 12.4 Z" fill="#ffffff" />
+      </>
+    ) : country === "argentina" ? (
+      <>
+        <rect width={90} height={60} fill="#74acdf" />
+        <rect y={20} width={90} height={20} fill="#ffffff" />
+        <circle cx={45} cy={30} r={6} fill="#f6b40e" />
+      </>
+    ) : (
+      <>
+        <rect width={90} height={60} fill="#009b3a" />
+        <path d="M 45 6 L 82 30 L 45 54 L 8 30 Z" fill="#fedf00" />
+        <circle cx={45} cy={30} r={12} fill="#002776" />
+        <path d="M 33.5 27 Q 46 24 56.5 33" fill="none" stroke="#ffffff" strokeWidth={2} />
+      </>
+    )}
+  </StripeFlag>
+);
+
 const PeruFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
   <svg width={w} height={(w * 2) / 3} viewBox="0 0 60 40" style={{ borderRadius: 4, outline: `3px solid ${border}` }}>
     <rect width={60} height={40} fill="#ffffff" />
@@ -147,7 +185,9 @@ const PeruFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = 
 );
 
 const OneFlag: React.FC<{ country: FlagId; w?: number; border?: string }> = ({ country, w, border }) =>
-  country === "peru" ? (
+  country === "bolivia" || country === "chile" || country === "argentina" || country === "brazil" ? (
+    <SouthFlag country={country} w={w ?? 96} border={border ?? "transparent"} />
+  ) : country === "peru" ? (
     <PeruFlag w={w} border={border} />
   ) : country === "ecuador" ? (
     <EcuadorFlag w={w} border={border} />
@@ -865,6 +905,170 @@ export const CloudsScene: React.FC<{ ep: Episode }> = ({ ep }) => {
   );
 };
 
+/* ------------------------------------------------------------------ hook: the salt flat turns into a mirror */
+/** A pen draws the horizon, the sky and traveler wash in, then the water sweeps down and reflects them. */
+export const MirrorScene: React.FC<{ ep: Episode }> = ({ ep }) => {
+  const f = useCurrentFrame();
+  const m = ep.mirror ?? { label: "", place: "", image: "", waterline: 1060 };
+  const painting = interpolate(f, [22, 46], [0, 1], clamp);
+  const flood = interpolate(f, [58, 140], [m.waterline, 1960], { ...clamp, easing: Easing.inOut(Easing.cubic) });
+  const done = 130;
+  return (
+    <Paper>
+      {m.image ? (
+        <Img
+          src={staticFile(m.image)}
+          style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", opacity: painting, clipPath: `inset(0 0 ${Math.max(0, 1920 - flood)}px 0)` }}
+        />
+      ) : null}
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
+        <path
+          d={`M -20 ${m.waterline} L 1100 ${m.waterline}`}
+          stroke={INK} strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 0, 26)}
+          opacity={interpolate(f, [40, 60], [1, 0], clamp)}
+        />
+        {[0, 1, 2].map((i) => (
+          <path
+            key={i}
+            d={`M ${-40 + Math.sin(f / 9 + i) * 24} ${flood - i * 34} q 90 ${-12 - i * 3} 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0 t 180 0`}
+            fill="none" stroke="#ffffff" strokeWidth={7 - i * 2} strokeLinecap="round"
+            opacity={interpolate(f, [58, 66, 122, 140], [0, 0.85, 0.85, 0], clamp)}
+          />
+        ))}
+      </svg>
+      <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center" }}>
+        <div style={{ fontFamily: MARKER, fontSize: 104, color: RED, textShadow: `0 0 18px ${PAPER}, 0 0 8px ${PAPER}`, opacity: interpolate(f, [done, done + 12], [0, 1], clamp) }}>{m.label}</div>
+        <div style={{ fontFamily: HAND, fontSize: 64, color: INK, textShadow: `0 0 18px ${PAPER}, 0 0 8px ${PAPER}`, opacity: interpolate(f, [done + 8, done + 20], [0, 1], clamp) }}>{m.place}</div>
+      </div>
+    </Paper>
+  );
+};
+
+/* ------------------------------------------------------------------ hook: the rain that never comes */
+/** A pen draws a bare plain, the painting washes in, and one small cloud drifts across without a drop. */
+export const DroughtScene: React.FC<{ ep: Episode }> = ({ ep }) => {
+  const f = useCurrentFrame();
+  const d = ep.drought ?? { label: "", place: "", image: "" };
+  const painting = interpolate(f, [22, 52], [0, 1], clamp);
+  const x = interpolate(f, [45, 175], [-260, 1340], clamp);
+  const done = 120;
+  return (
+    <Paper>
+      {d.image ? (
+        <Img
+          src={staticFile(d.image)}
+          style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", opacity: painting, scale: `${interpolate(f, [22, 210], [1.08, 1], clamp)}` }}
+        />
+      ) : null}
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
+        <path
+          d="M -20 1250 L 240 1225 L 420 1260 L 640 1232 L 860 1255 L 1100 1228"
+          fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 0, 28)}
+          opacity={interpolate(f, [40, 60], [1, 0], clamp)}
+        />
+        <g transform={`translate(${x} 560)`} opacity={interpolate(f, [45, 60, 160, 175], [0, 0.95, 0.95, 0], clamp)}>
+          <path d="M -130 40 q -40 -60 40 -70 q 10 -70 90 -50 q 60 -50 100 20 q 80 0 50 70 q -20 40 -90 30 q -40 40 -100 15 q -70 25 -90 -15 z" fill="#fffdf6" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        </g>
+      </svg>
+      <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center" }}>
+        <div style={{ fontFamily: MARKER, fontSize: 104, color: RED, textShadow: `0 0 18px ${PAPER}, 0 0 8px ${PAPER}`, opacity: interpolate(f, [done, done + 12], [0, 1], clamp) }}>{d.label}</div>
+        <div style={{ fontFamily: HAND, fontSize: 64, color: INK, textShadow: `0 0 18px ${PAPER}, 0 0 8px ${PAPER}`, opacity: interpolate(f, [done + 8, done + 20], [0, 1], clamp) }}>{d.place}</div>
+      </div>
+    </Paper>
+  );
+};
+
+/* ------------------------------------------------------------------ hook: one waterfall, two countries */
+/** A pen draws the cliff edge, the painting pours down over it, and a flag pops up on each bank. */
+export const FallsScene: React.FC<{ ep: Episode }> = ({ ep }) => {
+  const f = useCurrentFrame();
+  const d = ep.falls ?? { label: "", place: "", image: "" };
+  const pour = interpolate(f, [24, 100], [0, 100], { ...clamp, easing: Easing.in(Easing.quad) });
+  const flags = Array.isArray(ep.flag) ? ep.flag : [ep.flag];
+  const done = 115;
+  return (
+    <Paper>
+      {d.image ? (
+        <Img
+          src={staticFile(d.image)}
+          style={{ position: "absolute", width: "100%", height: "100%", objectFit: "cover", clipPath: `inset(0 0 ${100 - pour}% 0)`, scale: `${interpolate(f, [24, 220], [1.08, 1], clamp)}` }}
+        />
+      ) : null}
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
+        <path
+          d="M -20 760 C 200 640 330 880 540 800 C 740 720 880 900 1100 760"
+          fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 0, 30)}
+          opacity={interpolate(f, [50, 75], [1, 0], clamp)}
+        />
+      </svg>
+      {flags.map((c, i) => (
+        <div
+          key={c}
+          style={{ position: "absolute", top: 1250, left: i === 0 ? 120 : 760, scale: `${interpolate(f, [96 + i * 14, 112 + i * 14], [0, 1], { ...clamp, easing: Easing.bezier(0.3, 1.5, 0.5, 1) })}` }}
+        >
+          <Flag country={c} w={200} border={PAPER} />
+        </div>
+      ))}
+      <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center" }}>
+        <div style={{ fontFamily: MARKER, fontSize: 104, color: RED, textShadow: `0 0 18px ${PAPER}, 0 0 8px ${PAPER}`, opacity: interpolate(f, [done, done + 12], [0, 1], clamp) }}>{d.label}</div>
+        <div style={{ fontFamily: HAND, fontSize: 64, color: INK, textShadow: `0 0 18px ${PAPER}, 0 0 8px ${PAPER}`, opacity: interpolate(f, [done + 8, done + 20], [0, 1], clamp) }}>{d.place}</div>
+      </div>
+    </Paper>
+  );
+};
+
+/* ------------------------------------------------------------------ hook: the glacier lets go */
+/** The painting washes in, a crack is inked down the ice face, then that slab drops into the lake. */
+export const GlacierScene: React.FC<{ ep: Episode }> = ({ ep }) => {
+  const f = useCurrentFrame();
+  const d = ep.glacier ?? { label: "", place: "", image: "", slab: [600, 500, 160, 500] };
+  const [x, y, w, h] = d.slab;
+  const painting = interpolate(f, [0, 30], [0, 1], clamp);
+  const fall = interpolate(f, [70, 100], [0, 1], { ...clamp, easing: Easing.in(Easing.quad) });
+  const water = y + h;
+  const edge = `M ${x} ${y} L ${x + w * 0.35} ${y - 30} L ${x + w} ${y + 40} L ${x + w * 0.85} ${y + h * 0.5} L ${x + w} ${water} L ${x} ${water} L ${x + w * 0.15} ${y + h * 0.45} Z`;
+  const done = 115;
+  const full: React.CSSProperties = { position: "absolute", width: "100%", height: "100%", objectFit: "cover" };
+  return (
+    <Paper>
+      {d.image ? <Img src={staticFile(d.image)} style={{ ...full, opacity: painting }} /> : null}
+      {/* the fresh scar left behind: the same ice, shifted and deepened so it reads as a newly exposed face */}
+      {d.image ? (
+        <div style={{ position: "absolute", width: "100%", height: "100%", clipPath: `path('${edge}')`, opacity: interpolate(f, [70, 82], [0, 1], clamp) }}>
+          <Img src={staticFile(d.image)} style={{ ...full, translate: "-64px 26px", filter: "brightness(0.86) saturate(1.45)" }} />
+        </div>
+      ) : null}
+      {d.image ? (
+        <Img
+          src={staticFile(d.image)}
+          style={{ ...full, opacity: painting * (f < 70 ? 1 : 1 - interpolate(f, [88, 104], [0, 1], clamp)), clipPath: `path('${edge}')`, translate: `${fall * 40}px ${fall * h * 0.7}px`, rotate: `${fall * 9}deg`, transformOrigin: `${x + w}px ${water}px` }}
+        />
+      ) : null}
+      <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
+        <path d={edge} fill="none" stroke={INK} strokeWidth={4} strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={draw(f, 36, 68)} opacity={interpolate(f, [70, 78], [1, 0], clamp)} />
+        {[0, 1, 2].map((i) => (
+          <ellipse
+            key={i}
+            cx={x + w / 2} cy={water + 10}
+            rx={interpolate(f, [90 + i * 8, 140 + i * 8], [w * 0.4, w * 1.9], clamp)}
+            ry={interpolate(f, [90 + i * 8, 140 + i * 8], [14, 60], clamp)}
+            fill="none" stroke="#ffffff" strokeWidth={7}
+            opacity={interpolate(f, [90 + i * 8, 96 + i * 8, 140 + i * 8], [0, 0.9, 0], clamp)}
+          />
+        ))}
+        {[-1, -0.6, -0.25, 0.2, 0.55, 1].map((k) => {
+          const t = interpolate(f, [92, 118], [0, 1], clamp);
+          return <circle key={k} cx={x + w / 2 + k * w * t} cy={water - Math.sin(t * Math.PI) * (90 + 60 * (1 - Math.abs(k)))} r={9} fill="#ffffff" opacity={t > 0 && t < 1 ? 0.95 : 0} />;
+        })}
+      </svg>
+      <div style={{ position: "absolute", top: 150, left: 0, right: 0, textAlign: "center" }}>
+        <div style={{ fontFamily: MARKER, fontSize: 104, color: RED, textShadow: `0 0 18px ${PAPER}, 0 0 8px ${PAPER}`, opacity: interpolate(f, [done, done + 12], [0, 1], clamp) }}>{d.label}</div>
+        <div style={{ fontFamily: HAND, fontSize: 64, color: INK, textShadow: `0 0 18px ${PAPER}, 0 0 8px ${PAPER}`, opacity: interpolate(f, [done + 8, done + 20], [0, 1], clamp) }}>{d.place}</div>
+      </div>
+    </Paper>
+  );
+};
+
 /* ------------------------------------------------------------------ season map helpers */
 /** The region the map being drawn belongs to, so pins and routes inside it use its projection. */
 const RegionContext = React.createContext<Region>(REGIONS.africa);
@@ -1094,6 +1298,16 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
                 <path d="M 5 10 L 10 3 L 15 10 Z M 13 10 L 17 5 L 21 10 Z" fill="#a9857a" stroke={INK} strokeWidth={0.8} strokeLinejoin="round" />
                 <path d="M 5 10 L 10 16 L 15 10 Z M 13 10 L 17 14.5 L 21 10 Z" fill="#a9857a" opacity={0.4} />
               </>
+            ) : ep.next.doodle === "atacama" ? (
+              <>
+                <path d="M 0 17 L 7 8 L 11 12 L 16 6 L 24 17 Z" fill="#c9764a" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
+                <path d="M 4 1 L 4 5 M 2 3 L 6 3 M 20 0 L 20 4 M 18 2 L 22 2 M 12 2 L 12 4" stroke={INK} strokeWidth={0.7} strokeLinecap="round" />
+              </>
+            ) : ep.next.doodle === "glacier" ? (
+              <>
+                <path d="M 1 16 L 2 8 L 6 10 L 8 3 L 12 8 L 15 2 L 18 9 L 22 7 L 23 16 Z" fill="#cfeaf5" stroke={INK} strokeWidth={0.8} strokeLinejoin="round" />
+                <path d="M 0 17 L 24 17" stroke="#5b9bd5" strokeWidth={1.6} strokeLinecap="round" />
+              </>
             ) : ep.next.doodle === "tortoise" ? (
               <>
                 <path d="M 3 13 Q 4 3 12 3 Q 20 3 21 13 Z" fill="#8a7a4a" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
@@ -1145,8 +1359,11 @@ export const FinaleScene: React.FC<{ ep: Episode }> = ({ ep }) => {
     <Paper>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: "absolute" }}>
         <MapRegion region={regionOf(ep)} x={190} y={560} scale={3.5} drawStart={-60}>
-          <path d={d} fill="none" stroke={RED} strokeWidth={1.8} strokeDasharray="4 3" />
-          <path d={d} fill="none" stroke={PAPER} strokeWidth={3.4} pathLength={1} strokeDasharray={1} strokeDashoffset={interpolate(f, [start, end], [0, -1], clamp)} />
+          {/* a mask reveals the dashed route stop by stop without painting over the land */}
+          <mask id="finale-route" maskUnits="userSpaceOnUse" x={-1000} y={-1000} width={3000} height={3000}>
+            <path d={d} fill="none" stroke="#ffffff" strokeWidth={6} pathLength={1} strokeDasharray={1} strokeDashoffset={interpolate(f, [start, end], [1, 0], clamp)} />
+          </mask>
+          <path d={d} fill="none" stroke={RED} strokeWidth={1.8} strokeDasharray="4 3" mask="url(#finale-route)" />
           {stops.map((s, i) => (
             <Pin key={i} lonLat={s} appear={start + i * step} />
           ))}

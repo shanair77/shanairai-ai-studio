@@ -7,6 +7,10 @@
 import { CAPE_TOWN } from "./cape-town";
 import { CARTAGENA } from "./cartagena";
 import { GALAPAGOS } from "./galapagos";
+import { ATACAMA } from "./atacama";
+import { IGUAZU } from "./iguazu";
+import { PATAGONIA } from "./patagonia";
+import { UYUNI } from "./uyuni";
 import { MACHUPICCHU } from "./machupicchu";
 import { EGYPT } from "./egypt";
 import { MOROCCO } from "./morocco";
@@ -19,4 +23,4 @@ import { VICTORIA_FALLS } from "./victoria-falls";
 export const SEASON_1: Episode[] = [MOROCCO, EGYPT, TANZANIA, VICTORIA_FALLS, OKAVANGO, NAMIBIA, CAPE_TOWN];
 
 /** Season 2 · Postcards From South America, in travel order (Cartagena → …). */
-export const SEASON_2: Episode[] = [CARTAGENA, GALAPAGOS, MACHUPICCHU];
+export const SEASON_2: Episode[] = [CARTAGENA, GALAPAGOS, MACHUPICCHU, UYUNI, ATACAMA, IGUAZU, PATAGONIA];

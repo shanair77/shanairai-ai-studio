@@ -29,7 +29,7 @@ import {
   beatFrames,
   episodeFrames,
 } from "./Episode";
-import { FinaleScene, FootprintsScene, HookScene, PenguinsScene, WallsScene, BenchScene, CloudsScene, INK, MoonbowScene, RiverScene, TreesScene, NextScene, NotesScene, PAPER, RED, TimelineScene, TitleScene } from "./scenes";
+import { FinaleScene, FootprintsScene, HookScene, PenguinsScene, WallsScene, BenchScene, CloudsScene, MirrorScene, DroughtScene, FallsScene, GlacierScene, INK, MoonbowScene, RiverScene, TreesScene, NextScene, NotesScene, PAPER, RED, TimelineScene, TitleScene } from "./scenes";
 import type { Beat, Episode } from "./types";
 
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
@@ -123,6 +123,14 @@ const SceneCard: React.FC<{ ep: Episode; scene: Extract<Beat["visual"], { kind: 
           <PenguinsScene ep={ep} />
         ) : scene === "walls" ? (
           <WallsScene ep={ep} />
+        ) : scene === "glacier" ? (
+          <GlacierScene ep={ep} />
+        ) : scene === "falls" ? (
+          <FallsScene ep={ep} />
+        ) : scene === "drought" ? (
+          <DroughtScene ep={ep} />
+        ) : scene === "mirror" ? (
+          <MirrorScene ep={ep} />
         ) : scene === "clouds" ? (
           <CloudsScene ep={ep} />
         ) : scene === "bench" ? (

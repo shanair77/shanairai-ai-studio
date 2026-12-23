@@ -33,7 +33,7 @@ export type Visual =
       };
     }
   /** A fully code-drawn scene. */
-  | { kind: "scene"; scene: "hook" | "timeline" | "footprints" | "moonbow" | "river" | "trees" | "penguins" | "walls" | "bench" | "clouds" | "title" | "notes" | "next" | "finale" };
+  | { kind: "scene"; scene: "hook" | "timeline" | "footprints" | "moonbow" | "river" | "trees" | "penguins" | "walls" | "bench" | "clouds" | "mirror" | "drought" | "falls" | "glacier" | "title" | "notes" | "next" | "finale" };
 
 export type Sound = { src: string; volume: number; at?: number };
 
@@ -61,7 +61,7 @@ export type Beat = {
 /** A point on the timeline hook. `year` is negative for BC. */
 export type TimelinePoint = { label: string; sub: string; year: number; icon: "pyramid" | "crown" | "moon" };
 
-export type FlagId = "morocco" | "egypt" | "tanzania" | "zambia" | "zimbabwe" | "botswana" | "namibia" | "southafrica" | "colombia" | "ecuador" | "peru";
+export type FlagId = "morocco" | "egypt" | "tanzania" | "zambia" | "zimbabwe" | "botswana" | "namibia" | "southafrica" | "colombia" | "ecuador" | "peru" | "bolivia" | "chile" | "argentina" | "brazil";
 
 /** The map a season is drawn on (see regions.ts). */
 export type RegionId = "africa" | "southamerica";
@@ -78,7 +78,7 @@ export type Episode = {
   /** [longitude, latitude] of the stop's pin and of the next stop's pin. */
   pin: [number, number];
   /** The next stop, teased by the "next" scene. Leave it out on a season's last stop, which ends on the "finale" scene instead. */
-  next?: { country: string; pin: [number, number]; doodle: "pyramids" | "mountain" | "waterfall" | "delta" | "dunes" | "tablemountain" | "tortoise" | "machupicchu" | "uyuni" };
+  next?: { country: string; pin: [number, number]; doodle: "pyramids" | "mountain" | "waterfall" | "delta" | "dunes" | "tablemountain" | "tortoise" | "machupicchu" | "uyuni" | "atacama" | "glacier" };
   /** Pins of the season's earlier stops, oldest first, so the route builds across episodes. */
   route: [number, number][];
   /** Data for the "timeline" hook scene, with brackets between consecutive points. */
@@ -95,6 +95,14 @@ export type Episode = {
   bench?: { label: string; place: string };
   /** The "clouds" hook scene: clouds part to show a painted city (public/-relative image), then the labels are written in. */
   clouds?: { label: string; place: string; image: string };
+  /** The "mirror" hook scene: a painting appears, then its reflection floods in below `waterline` (px from the top of the 1920 frame). */
+  mirror?: { label: string; place: string; image: string; waterline: number };
+  /** The "drought" hook scene: a dry plain appears, a lone cloud passes over without raining, then the labels are written in. */
+  drought?: { label: string; place: string; image: string };
+  /** The "falls" hook scene: water pours down the painting, then a flag is planted on each bank. */
+  falls?: { label: string; place: string; image: string };
+  /** The "glacier" hook scene: a slab of the painted ice face cracks off and drops into the lake. `slab` is [left, top, width, height] in px of the 1080x1920 frame. */
+  glacier?: { label: string; place: string; image: string; slab: [number, number, number, number] };
   /** Labels for the "penguins" hook scene, written in as the last penguin arrives, and the penguin cut-out (public/-relative PNG) that waddles onto the beach. */
   penguins?: { label: string; place: string; image: string };
   /** Marks a season's last stop: the "finale" scene draws the whole season route and stamps the season complete. */
