@@ -48,7 +48,13 @@ Short `cNZgIkA_tVw`); Goldilocks and the Three Bears as "Ricitos de Oro y los Tr
 > **Compilation02** (stories 6–10: Boy Who Cried Wolf, Little Red Riding Hood, Crow and the Pitcher, Goldilocks,
 > North Wind and the Sun), 2026-11-30: English `fanEfhyhD1I` (12:49), Spanish `K1zl6_vUTJA` (13:38). Re-encoded at 800k video
 > (950k still came out at 105–111 MB, over the 100 MB Cloudinary limit).
-> The next one is due after 5 more stories (stories 11–15): story 15 (Sleeping Beauty) completes it.
+> **Compilation03** (stories 11–15: Hansel and Gretel, Fox and the Stork, Jack and the Beanstalk, Little Red
+> Hen, Sleeping Beauty), 2026-12-23: English `B_uO0QUagPQ` (13:49), Spanish `tUzLV8VV_ac` (14:42). Re-encoded at
+> 700k video (82–87 MB). The next one is due after stories 16–20.
+>
+> Note (2026-12-23): the Make connector no longer offers `rpc_execute`/`searchVideos`. Check for duplicates with
+> the scenario run history, and read new video IDs from the `youtube: uploadVideo` module output
+> (`scenario_execution_module_get`, moduleId 2). Story MP4s are now over 100 MB: re-encode (~2600k) before upload.
 
 > Note (2026-11-18): The Tortoise and the Hare was remade with the 2026 spin (code in
 > `src/kids/stories/tortoise-hare/`); the old video 2QpDzio7grQ has been deleted.
