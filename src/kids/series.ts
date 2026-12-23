@@ -20,6 +20,7 @@ import { HANSEL_GRETEL_COMPONENTS } from "./stories/hansel-gretel";
 import { FOX_STORK_COMPONENTS } from "./stories/fox-stork";
 import { JACK_BEANSTALK_COMPONENTS } from "./stories/jack-beanstalk";
 import { LITTLE_RED_HEN_COMPONENTS } from "./stories/little-red-hen";
+import { SLEEPING_BEAUTY_COMPONENTS } from "./stories/sleeping-beauty";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -237,6 +238,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
       ],
     },
   },
+  SleepingBeautyStory: {
+    title: { en: "Sleeping Beauty (2026 Edition)", es: "La Bella Durmiente (Edición 2026)" },
+    components: SLEEPING_BEAUTY_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/sleeping-beauty/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "100-YEAR NAP?!", es: "¿¡100 AÑOS DORMIDA!?" },
+      segments: [
+        { scene: "grumpy", from: 0.2, to: 13.6, zoom: 0.85, focusX: 1000 },
+        { scene: "wheel", from: 10.4, zoom: 0.85, focusX: 960 },
+        { scene: "wonders", from: 6, zoom: 0.75, focusX: 1100 },
+        { scene: "moral", to: 10.3, zoom: 0.75, focusX: 960 },
+      ],
+    },
+  },
 };
 
 export type CompilationSpec = {
@@ -261,5 +277,10 @@ export const COMPILATIONS: CompilationSpec[] = [
     id: "Compilation02",
     title: { en: "Bedtime Stories for Kids: Collection 2", es: "Cuentos para dormir: Colección 2" },
     storyIds: ["BoyWolfStory", "RedHoodStory", "CrowPitcherStory", "GoldilocksStory", "NorthWindSunStory"],
+  },
+  {
+    id: "Compilation03",
+    title: { en: "Bedtime Stories for Kids: Collection 3", es: "Cuentos para dormir: Colección 3" },
+    storyIds: ["HanselGretelStory", "FoxStorkStory", "JackBeanstalkStory", "LittleRedHenStory", "SleepingBeautyStory"],
   },
 ];

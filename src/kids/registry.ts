@@ -34,6 +34,8 @@ import { JackBeanstalkStory, JackBeanstalkThumbnail, defaultJackBeanstalkStoryPr
 import { SCENES as JACK_BEANSTALK_SCENES } from "./stories/jack-beanstalk/story";
 import { LittleRedHenStory, LittleRedHenThumbnail, defaultLittleRedHenStoryProps } from "./stories/little-red-hen";
 import { SCENES as LITTLE_RED_HEN_SCENES } from "./stories/little-red-hen/story";
+import { SleepingBeautyStory, SleepingBeautyThumbnail, defaultSleepingBeautyStoryProps } from "./stories/sleeping-beauty";
+import { SCENES as SLEEPING_BEAUTY_SCENES } from "./stories/sleeping-beauty/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -157,5 +159,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultLittleRedHenStoryProps,
     scenes: LITTLE_RED_HEN_SCENES,
     Thumbnail: LittleRedHenThumbnail,
+  },
+  {
+    id: "SleepingBeautyStory",
+    title: "Sleeping Beauty",
+    component: SleepingBeautyStory,
+    defaultProps: defaultSleepingBeautyStoryProps,
+    scenes: SLEEPING_BEAUTY_SCENES,
+    Thumbnail: SleepingBeautyThumbnail,
   },
 ];
