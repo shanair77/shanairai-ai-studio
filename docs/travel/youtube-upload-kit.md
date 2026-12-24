@@ -222,8 +222,13 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 | 01 · Cartagena | https://youtu.be/Us8lP8CF6Dk | December 20, 2026 (public immediately, through Make 7322141) |
 | 02 · Galápagos | https://youtu.be/BE1QoiovU10 | December 22, 2026 (public immediately, through Make 7322141) |
 | 03 · Machu Picchu | https://youtu.be/SqvMrqNTfgU | December 22, 2026 (public immediately, through Make 7322141) |
+| 04 · Uyuni | https://youtu.be/21pa0ZUK_W4 | Scheduled: December 24, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
+| 05 · Atacama | https://youtu.be/PZukkahgsLM | Scheduled: December 25, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
+| 06 · Iguazú | https://youtu.be/0sBGYlNi_0Q | Scheduled: December 26, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
+| 07 · Patagonia | https://youtu.be/DCbxuI7EELQ | Scheduled: December 27, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
 
 - **01 · Cartagena.** Title: "This city spent 200 years walling itself in · Cartagena | Postcards From South America 01". Upload copy `out/youtube/PostcardsFrom-SouthAmerica01.mp4` (the 57 MB phone encode; the 139 MB master is over Make's 100 MB limit). Hosted at `https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/405e2d05-b182-4a3f-9081-e519a5c51bb4.mp4`. Make returned channel `UCjkwpeYCOsOf7zsWbgkSKOA`, public, not made for kids, tags intact.
 - **02 · Galápagos.** Title: "On these islands, sea lions nap on the benches · Galápagos | Postcards From South America 02". Upload copy `out/youtube/PostcardsFrom-SouthAmerica02.mp4` (the 59 MB phone encode). Hosted at `https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/e36a24a3-be18-4826-bc0a-16c7c2ad6df5.mp4`. Make returned channel `UCjkwpeYCOsOf7zsWbgkSKOA`, public, not made for kids, all 13 tags intact.
 - **03 · Machu Picchu.** Title: "The Spanish may never have found this city · Machu Picchu | Postcards From South America 03". Upload copy `out/youtube/PostcardsFrom-SouthAmerica03.mp4` (the 40 MB phone encode). Hosted at `https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/0aaadf03-5e9a-4621-b36e-95d945ee2d36.mp4`. Make returned channel `UCjkwpeYCOsOf7zsWbgkSKOA`, public, not made for kids, all 13 tags intact.
 - Add a "Full Season 2" line to the description once the Season 2 video is up.
+- **04–07** were produced in one batch and scheduled a day apart. Upload copies `out/youtube/PostcardsFrom-SouthAmerica04.mp4` to `07.mp4`. Titles and descriptions are on the videos themselves (editable in YouTube Studio before release). Before each goes public, re-check the items listed under "As produced" in its beat sheet.

@@ -1167,7 +1167,7 @@ export const Stamp: React.FC<{ at: number; line1: string; line2: string; line3: 
       }}
     >
       <div style={{ fontSize: 28, letterSpacing: 3 }}>{line1}</div>
-      <div style={{ fontSize: line2Size ?? (line2.length > 9 ? Math.round((56 * 6.4) / line2.length) : 56), margin: "12px 0", whiteSpace: "nowrap" }}>{line2}</div>
+      <div style={{ fontSize: line2Size ?? (line2.length > 8 ? Math.round((56 * 6.4) / line2.length) : 56), margin: "12px 0", whiteSpace: "nowrap" }}>{line2}</div>
       <div style={{ fontSize: line3.length > 17 ? 19 : 26, letterSpacing: line3.length > 17 ? 1 : 2, whiteSpace: "nowrap" }}>{line3}</div>
     </div>
   );

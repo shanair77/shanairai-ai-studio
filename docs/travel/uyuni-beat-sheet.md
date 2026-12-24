@@ -161,3 +161,10 @@ Claims were checked by web search on 23 December 2026 (sources at the end). Page
 - Why the honeycomb shapes form: the 2023 study found was not shown to cover Uyuni.
 - Salt thickness, lithium world ranking, the number of blocks in salt hotels.
 - Whether Incahuasi is open this wet season.
+
+## As produced (23 December 2026)
+
+- Composition `PostcardsUyuni` (src/postcards/uyuni.ts). Rendered at 86 s.
+- The salt-cone plate was repainted once: the first try drifted to the Season 1 Moroccan style.
+- Notes page says fees are paid in cash without amounts, because the reserve and island fees could not be confirmed.
+- Re-check before posting: roadblocks and fuel supply, visa and SIGEMIG rules.

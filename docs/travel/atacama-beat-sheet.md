@@ -157,3 +157,8 @@ Checked through web search result summaries. Direct page fetches were blocked in
 - A Laguna Chaxa price and Cejar's price: not needed on screen.
 - Transfer fares and tour prices: they vary widely.
 - "Driest place on Earth" without qualification: parts of Antarctica are drier.
+
+## As produced (23 December 2026)
+
+- Composition `PostcardsAtacama` (src/postcards/atacama.ts).
+- Re-check before posting: ALMA public visits, the CLP 10,800 and 15,000 entry fees.

@@ -160,3 +160,9 @@
 - A daily visitor cap in Argentina (8,000): the search gave no clear source.
 - Park opening hours and the train: they change with the season and the river.
 - Boat rides: availability depends on river level and was not checked.
+
+## As produced (23 December 2026)
+
+- Composition `PostcardsIguazu` (src/postcards/iguazu.ts).
+- The Brazil-side plate was repainted to remove an ornate balcony that does not exist at the park.
+- Re-check before posting: the Devil's Throat walkway (beat 4 card), both park fees, the Brazil e-visa.

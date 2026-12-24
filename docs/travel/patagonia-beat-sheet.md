@@ -155,3 +155,8 @@ Every fact below was checked by web search before writing (sources at the end). 
 - Gate opening hours and bus fares: not confirmed.
 
 **Before publishing:** re-check the glacier's state, both entry fees, and boardwalk access. The glacier is changing month by month.
+
+## As produced (23 December 2026)
+
+- Composition `PostcardsPatagonia` (src/postcards/patagonia.ts). Season finale.
+- Re-check before posting: the glacier's state, both entry fees, boardwalk access.
