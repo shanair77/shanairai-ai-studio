@@ -21,6 +21,7 @@ import { FOX_STORK_COMPONENTS } from "./stories/fox-stork";
 import { JACK_BEANSTALK_COMPONENTS } from "./stories/jack-beanstalk";
 import { LITTLE_RED_HEN_COMPONENTS } from "./stories/little-red-hen";
 import { SLEEPING_BEAUTY_COMPONENTS } from "./stories/sleeping-beauty";
+import { BILLY_GOATS_COMPONENTS } from "./stories/billy-goats";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -250,6 +251,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "wheel", from: 10.4, zoom: 0.85, focusX: 960 },
         { scene: "wonders", from: 6, zoom: 0.75, focusX: 1100 },
         { scene: "moral", to: 10.3, zoom: 0.75, focusX: 960 },
+      ],
+    },
+  },
+  BillyGoatsStory: {
+    title: { en: "The Three Billy Goats Gruff (2026 Edition)", es: "Los Tres Chivitos (Edición 2026)" },
+    components: BILLY_GOATS_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/billy-goats/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "MAGIC WORDS?!", es: "¿¡PALABRAS MÁGICAS!?" },
+      segments: [
+        { scene: "little", from: 7.4, to: 15, zoom: 0.75, focusX: 960 },
+        { scene: "big", from: 0.4, zoom: 0.82, focusX: 1010 },
+        { scene: "please", from: 1, to: 11.4, zoom: 0.85, focusX: 990 },
+        { scene: "moral", to: 10.5, zoom: 0.75, focusX: 960 },
       ],
     },
   },

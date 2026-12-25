@@ -36,6 +36,8 @@ import { LittleRedHenStory, LittleRedHenThumbnail, defaultLittleRedHenStoryProps
 import { SCENES as LITTLE_RED_HEN_SCENES } from "./stories/little-red-hen/story";
 import { SleepingBeautyStory, SleepingBeautyThumbnail, defaultSleepingBeautyStoryProps } from "./stories/sleeping-beauty";
 import { SCENES as SLEEPING_BEAUTY_SCENES } from "./stories/sleeping-beauty/story";
+import { BillyGoatsStory, BillyGoatsThumbnail, defaultBillyGoatsStoryProps } from "./stories/billy-goats";
+import { SCENES as BILLY_GOATS_SCENES } from "./stories/billy-goats/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -167,5 +169,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultSleepingBeautyStoryProps,
     scenes: SLEEPING_BEAUTY_SCENES,
     Thumbnail: SleepingBeautyThumbnail,
+  },
+  {
+    id: "BillyGoatsStory",
+    title: "The Three Billy Goats Gruff",
+    component: BillyGoatsStory,
+    defaultProps: defaultBillyGoatsStoryProps,
+    scenes: BILLY_GOATS_SCENES,
+    Thumbnail: BillyGoatsThumbnail,
   },
 ];
