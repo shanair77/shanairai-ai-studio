@@ -64,6 +64,7 @@ import {
   CHIANGMAI,
   BALI,
   KATHMANDU,
+  AGRA,
   PATAGONIA,
   IGUAZU,
   ATACAMA,
@@ -368,6 +369,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ episode: KATHMANDU }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsAgra"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(AGRA)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: AGRA }}
         calculateMetadata={calculateEpisodeMetadata}
       />
       <Composition

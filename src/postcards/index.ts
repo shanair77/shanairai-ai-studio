@@ -17,6 +17,7 @@ export { ANGKOR } from "./angkor";
 export { CHIANGMAI } from "./chiangmai";
 export { BALI } from "./bali";
 export { KATHMANDU } from "./kathmandu";
+export { AGRA } from "./agra";
 export { KYOTO } from "./kyoto";
 export { HALONG } from "./halong";
 export { UYUNI } from "./uyuni";
