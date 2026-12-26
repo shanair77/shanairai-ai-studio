@@ -250,3 +250,4 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 | 04 · Chiang Mai | https://youtu.be/DjlGhZFvJHU | Scheduled: December 31, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
 | 05 · Bali | https://youtu.be/EOCIEkiRcA0 | Scheduled: January 1, 2027, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
 | 06 · Kathmandu | https://youtu.be/zPL0cNq8PY0 | Scheduled: January 2, 2027, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
+| 07 · Agra | https://youtu.be/BKHujLFGVhc | Scheduled: January 3, 2027, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
