@@ -61,7 +61,7 @@ export type Beat = {
 /** A point on the timeline hook. `year` is negative for BC. */
 export type TimelinePoint = { label: string; sub: string; year: number; icon: "pyramid" | "crown" | "moon" };
 
-export type FlagId = "morocco" | "egypt" | "tanzania" | "zambia" | "zimbabwe" | "botswana" | "namibia" | "southafrica" | "colombia" | "ecuador" | "peru" | "bolivia" | "chile" | "argentina" | "brazil" | "japan" | "vietnam" | "cambodia" | "thailand" | "indonesia";
+export type FlagId = "morocco" | "egypt" | "tanzania" | "zambia" | "zimbabwe" | "botswana" | "namibia" | "southafrica" | "colombia" | "ecuador" | "peru" | "bolivia" | "chile" | "argentina" | "brazil" | "japan" | "vietnam" | "cambodia" | "thailand" | "indonesia" | "nepal";
 
 /** The map a season is drawn on (see regions.ts). */
 export type RegionId = "africa" | "southamerica" | "asia";

@@ -62,6 +62,7 @@ import {
   HALONG,
   ANGKOR,
   CHIANGMAI,
+  BALI,
   PATAGONIA,
   IGUAZU,
   ATACAMA,
@@ -346,6 +347,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ episode: CHIANGMAI }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsBali"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(BALI)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: BALI }}
         calculateMetadata={calculateEpisodeMetadata}
       />
       <Composition

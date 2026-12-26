@@ -15,6 +15,7 @@ export { IGUAZU } from "./iguazu";
 export { PATAGONIA } from "./patagonia";
 export { ANGKOR } from "./angkor";
 export { CHIANGMAI } from "./chiangmai";
+export { BALI } from "./bali";
 export { KYOTO } from "./kyoto";
 export { HALONG } from "./halong";
 export { UYUNI } from "./uyuni";

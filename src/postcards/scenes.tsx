@@ -221,8 +221,18 @@ const IndonesiaFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, bord
   </svg>
 );
 
+const NepalFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
+  <svg width={w} height={(w * 2) / 3} viewBox="0 0 90 60" style={{ border: `3px solid ${border}` }}>
+    <path d="M22 2 L66 30 L42 30 L68 58 L22 58 Z" fill="#dc143c" stroke="#003893" strokeWidth="3.5" strokeLinejoin="round" />
+    <path d="M28 20 Q36 28 44 20 Q42 30 36 30 Q30 30 28 20 Z" fill="#fff" />
+    <circle cx="36" cy="46" r="6" fill="#fff" />
+  </svg>
+);
+
 const OneFlag: React.FC<{ country: FlagId; w?: number; border?: string }> = ({ country, w, border }) =>
-  country === "indonesia" ? (
+  country === "nepal" ? (
+    <NepalFlag w={w} border={border} />
+  ) : country === "indonesia" ? (
     <IndonesiaFlag w={w} border={border} />
   ) : country === "cambodia" ? (
     <CambodiaFlag w={w} border={border} />
