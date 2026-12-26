@@ -19,6 +19,8 @@ export type ThumbnailProps = {
   subtitle: string;
   /** public/-relative paintings for the photo collage (up to four). */
   photos: string[];
+  /** Season label in the corner. */
+  season?: string;
 };
 
 const PHOTO_SPOTS = [
@@ -28,7 +30,9 @@ const PHOTO_SPOTS = [
   { left: 318, top: 340, rotate: -5 },
 ];
 
-export const PostcardsThumbnail: React.FC<ThumbnailProps> = ({ episodes, title, subtitle, photos }) => {
+export const PostcardsThumbnail: React.FC<ThumbnailProps> = ({ episodes, title, subtitle, photos, season = "Season 1" }) => {
+  // A two-word title wraps onto two lines, so it is set smaller and the map sits lower.
+  const long = title.includes(" ");
   const last = episodes[episodes.length - 1];
   const region = regionOf(last);
   const pts = [...last.route, last.pin].map(([lo, la]) => region.proj(lo, la));
@@ -54,7 +58,7 @@ export const PostcardsThumbnail: React.FC<ThumbnailProps> = ({ episodes, title, 
           <Img src={staticFile(src)} style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 26%" }} />
         </div>
       ))}
-      <svg width={420} height={460} viewBox="-10 -10 220 240" style={{ position: "absolute", left: 640, top: 210 }}>
+      <svg width={long ? 330 : 420} height={long ? 360 : 460} viewBox="-10 -10 220 240" style={{ position: "absolute", left: long ? 610 : 640, top: long ? 340 : 210 }}>
         <path d={region.path} fill="#e2b874" opacity={0.75} />
         <path d={region.path} fill="none" stroke={INK} strokeWidth={2} strokeLinejoin="round" />
         <path d={d} fill="none" stroke={RED} strokeWidth={2.4} strokeDasharray="5 3" />
@@ -63,13 +67,13 @@ export const PostcardsThumbnail: React.FC<ThumbnailProps> = ({ episodes, title, 
         ))}
       </svg>
       <div style={{ position: "absolute", left: 640, right: 30, top: 34, textAlign: "center", lineHeight: 1 }}>
-        <div style={{ fontFamily: MARKER, fontSize: 132, color: RED, textShadow: "3px 4px 0 rgba(0,0,0,0.15)" }}>{title}</div>
+        <div style={{ fontFamily: MARKER, fontSize: long ? 108 : 132, color: RED, textShadow: "3px 4px 0 rgba(0,0,0,0.15)" }}>{title}</div>
         <div style={{ fontFamily: HAND, fontSize: 64, color: INK, marginTop: 4 }}>{subtitle}</div>
       </div>
       <div style={{ position: "absolute", right: 40, bottom: 34, fontFamily: HAND, fontSize: 34, color: INK, textAlign: "right", lineHeight: 1.1 }}>
         {last.series}
         <br />
-        <span style={{ color: RED }}>Season 1</span>
+        <span style={{ color: RED }}>{season}</span>
       </div>
     </AbsoluteFill>
   );

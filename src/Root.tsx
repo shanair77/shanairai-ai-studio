@@ -315,6 +315,24 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={calculateSeasonMetadata}
       />
       <Still
+        id="PostcardsSeason2Thumbnail"
+        component={PostcardsThumbnail}
+        width={1280}
+        height={720}
+        defaultProps={{
+          episodes: SEASON_2,
+          title: "SOUTH AMERICA",
+          subtitle: "in 11 minutes",
+          season: "Season 2",
+          photos: [
+            "postcards/cartagena/plates/walls.jpg",
+            "postcards/galapagos/plates/iguanas.jpg",
+            "postcards/iguazu/plates/falls-plate.jpg",
+            "postcards/patagonia/plates/towers-plate.jpg",
+          ],
+        }}
+      />
+      <Still
         id="PostcardsSeason1Thumbnail"
         component={PostcardsThumbnail}
         width={1280}

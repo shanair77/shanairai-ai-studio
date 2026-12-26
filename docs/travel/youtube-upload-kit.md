@@ -232,3 +232,10 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 - **03 · Machu Picchu.** Title: "The Spanish may never have found this city · Machu Picchu | Postcards From South America 03". Upload copy `out/youtube/PostcardsFrom-SouthAmerica03.mp4` (the 40 MB phone encode). Hosted at `https://d2ol7oe51mr4n9.cloudfront.net/user_350xJ30dkMG1ZXDgehYxBNghBYM/0aaadf03-5e9a-4621-b36e-95d945ee2d36.mp4`. Make returned channel `UCjkwpeYCOsOf7zsWbgkSKOA`, public, not made for kids, all 13 tags intact.
 - Add a "Full Season 2" line to the description once the Season 2 video is up.
 - **04–07** were produced in one batch and scheduled a day apart. Upload copies `out/youtube/PostcardsFrom-SouthAmerica04.mp4` to `07.mp4`. Titles and descriptions are on the videos themselves (editable in YouTube Studio before release). Before each goes public, re-check the items listed under "As produced" in its beat sheet.
+
+## Season 2 video (posted through Make)
+
+- **Live:** https://youtu.be/0MMNp7mFG8o, "South America in 11 Minutes: Cartagena to Patagonia | Postcards From South America · Season 2", posted December 26, 2026: public, not made for kids, chapters in the description.
+- **Upload copy:** the 451 MB render was re-encoded to 78 MB to fit Make's 100 MB limit.
+- **Thumbnail:** the `PostcardsSeason2Thumbnail` still, sent through the same Make run.
+- The Season 2 Shorts' descriptions do not link to this video yet.
