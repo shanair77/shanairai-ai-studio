@@ -60,6 +60,7 @@ import {
   UYUNI,
   KYOTO,
   HALONG,
+  ANGKOR,
   PATAGONIA,
   IGUAZU,
   ATACAMA,
@@ -324,6 +325,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ episode: HALONG }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsAngkor"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(ANGKOR)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: ANGKOR }}
         calculateMetadata={calculateEpisodeMetadata}
       />
       <Composition

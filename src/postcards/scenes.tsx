@@ -198,8 +198,28 @@ const VietnamFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border
   </svg>
 );
 
+const CambodiaFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
+  <svg width={w} height={(w * 2) / 3} viewBox="0 0 90 60" style={{ border: `3px solid ${border}` }}>
+    <rect width="90" height="60" fill="#032ea1" />
+    <rect y="15" width="90" height="30" fill="#e00025" />
+    <path d="M24 42 L66 42 L66 37 L60 37 L60 31 L54 31 L54 26 L49 26 L45 18 L41 26 L36 26 L36 31 L30 31 L30 37 L24 37 Z" fill="#fff" />
+  </svg>
+);
+
+const ThailandFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
+  <svg width={w} height={(w * 2) / 3} viewBox="0 0 90 60" style={{ border: `3px solid ${border}` }}>
+    <rect width="90" height="60" fill="#a51931" />
+    <rect y="10" width="90" height="40" fill="#f4f5f8" />
+    <rect y="20" width="90" height="20" fill="#2d2a4a" />
+  </svg>
+);
+
 const OneFlag: React.FC<{ country: FlagId; w?: number; border?: string }> = ({ country, w, border }) =>
-  country === "vietnam" ? (
+  country === "cambodia" ? (
+    <CambodiaFlag w={w} border={border} />
+  ) : country === "thailand" ? (
+    <ThailandFlag w={w} border={border} />
+  ) : country === "vietnam" ? (
     <VietnamFlag w={w} border={border} />
   ) : country === "japan" ? (
     <JapanFlag w={w} border={border} />
@@ -1335,6 +1355,11 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
               <>
                 <path d="M 2 15 L 4 9 L 6 15 M 7 15 L 9 6 L 12 1 L 15 6 L 17 15 M 18 15 L 20 9 L 22 15" fill="#b08a62" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
                 <path d="M 1 15 L 23 15 L 23 17 L 1 17 Z" fill="#b08a62" stroke={INK} strokeWidth={0.8} />
+              </>
+            ) : ep.next.doodle === "lanterns" ? (
+              <>
+                <path d="M 3 6 L 9 6 L 8 15 L 4 15 Z M 14 2 L 21 2 L 20 12 L 15 12 Z" fill="#f4a23c" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
+                <path d="M 6 15 L 6 17 M 17.5 12 L 17.5 15" stroke="#e2622a" strokeWidth={1.4} strokeLinecap="round" />
               </>
             ) : ep.next.doodle === "tortoise" ? (
               <>

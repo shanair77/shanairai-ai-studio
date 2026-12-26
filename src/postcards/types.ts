@@ -61,7 +61,7 @@ export type Beat = {
 /** A point on the timeline hook. `year` is negative for BC. */
 export type TimelinePoint = { label: string; sub: string; year: number; icon: "pyramid" | "crown" | "moon" };
 
-export type FlagId = "morocco" | "egypt" | "tanzania" | "zambia" | "zimbabwe" | "botswana" | "namibia" | "southafrica" | "colombia" | "ecuador" | "peru" | "bolivia" | "chile" | "argentina" | "brazil" | "japan" | "vietnam";
+export type FlagId = "morocco" | "egypt" | "tanzania" | "zambia" | "zimbabwe" | "botswana" | "namibia" | "southafrica" | "colombia" | "ecuador" | "peru" | "bolivia" | "chile" | "argentina" | "brazil" | "japan" | "vietnam" | "cambodia" | "thailand";
 
 /** The map a season is drawn on (see regions.ts). */
 export type RegionId = "africa" | "southamerica" | "asia";
@@ -78,7 +78,7 @@ export type Episode = {
   /** [longitude, latitude] of the stop's pin and of the next stop's pin. */
   pin: [number, number];
   /** The next stop, teased by the "next" scene. Leave it out on a season's last stop, which ends on the "finale" scene instead. */
-  next?: { country: string; pin: [number, number]; doodle: "pyramids" | "mountain" | "waterfall" | "delta" | "dunes" | "tablemountain" | "tortoise" | "machupicchu" | "uyuni" | "atacama" | "glacier" | "karst" | "angkor" };
+  next?: { country: string; pin: [number, number]; doodle: "pyramids" | "mountain" | "waterfall" | "delta" | "dunes" | "tablemountain" | "tortoise" | "machupicchu" | "uyuni" | "atacama" | "glacier" | "karst" | "angkor" | "lanterns" };
   /** Pins of the season's earlier stops, oldest first, so the route builds across episodes. */
   route: [number, number][];
   /** Data for the "timeline" hook scene, with brackets between consecutive points. */
