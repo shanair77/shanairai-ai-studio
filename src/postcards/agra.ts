@@ -92,7 +92,7 @@ export const AGRA: Episode = {
       visual: clip("inlay"),
       place: "Marble inlay",
       note: { label: "Did you know?", text: "In India this craft is called parchin kari." },
-      ambient: sound("grass", 0.35),
+      ambient: sound("grass", 0.7),
     },
     {
       id: "dusk",
