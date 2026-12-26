@@ -61,6 +61,7 @@ import {
   KYOTO,
   HALONG,
   ANGKOR,
+  CHIANGMAI,
   PATAGONIA,
   IGUAZU,
   ATACAMA,
@@ -335,6 +336,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ episode: ANGKOR }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsChiangMai"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(CHIANGMAI)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: CHIANGMAI }}
         calculateMetadata={calculateEpisodeMetadata}
       />
       <Composition

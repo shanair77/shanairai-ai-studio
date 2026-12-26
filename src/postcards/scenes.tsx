@@ -214,8 +214,17 @@ const ThailandFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, borde
   </svg>
 );
 
+const IndonesiaFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
+  <svg width={w} height={(w * 2) / 3} viewBox="0 0 90 60" style={{ border: `3px solid ${border}` }}>
+    <rect width="90" height="60" fill="#fff" />
+    <rect width="90" height="30" fill="#ce1126" />
+  </svg>
+);
+
 const OneFlag: React.FC<{ country: FlagId; w?: number; border?: string }> = ({ country, w, border }) =>
-  country === "cambodia" ? (
+  country === "indonesia" ? (
+    <IndonesiaFlag w={w} border={border} />
+  ) : country === "cambodia" ? (
     <CambodiaFlag w={w} border={border} />
   ) : country === "thailand" ? (
     <ThailandFlag w={w} border={border} />
@@ -1360,6 +1369,12 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
               <>
                 <path d="M 3 6 L 9 6 L 8 15 L 4 15 Z M 14 2 L 21 2 L 20 12 L 15 12 Z" fill="#f4a23c" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
                 <path d="M 6 15 L 6 17 M 17.5 12 L 17.5 15" stroke="#e2622a" strokeWidth={1.4} strokeLinecap="round" />
+              </>
+            ) : ep.next.doodle === "terraces" ? (
+              <>
+                <path d="M 1 17 Q 8 13 14 15 Q 20 17 24 14" fill="none" stroke="#3f7d4f" strokeWidth={2} strokeLinecap="round" />
+                <path d="M 4 12 Q 10 8 15 10 Q 19 12 22 10" fill="none" stroke="#5a9a5f" strokeWidth={2} strokeLinecap="round" />
+                <path d="M 7 7 Q 12 3 18 5" fill="none" stroke="#7cb56f" strokeWidth={2} strokeLinecap="round" />
               </>
             ) : ep.next.doodle === "tortoise" ? (
               <>
