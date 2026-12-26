@@ -248,3 +248,4 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 | 02 · Ha Long Bay | https://youtu.be/wyhf6ssGGmw | Scheduled: December 29, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
 | 03 · Angkor | https://youtu.be/WdI5qaIp1c8 | Scheduled: December 30, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
 | 04 · Chiang Mai | https://youtu.be/DjlGhZFvJHU | Scheduled: December 31, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
+| 05 · Bali | https://youtu.be/EOCIEkiRcA0 | Scheduled: January 1, 2027, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
