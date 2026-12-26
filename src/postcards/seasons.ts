@@ -13,6 +13,7 @@ import { PATAGONIA } from "./patagonia";
 import { UYUNI } from "./uyuni";
 import { ANGKOR } from "./angkor";
 import { BALI } from "./bali";
+import { KATHMANDU } from "./kathmandu";
 import { CHIANGMAI } from "./chiangmai";
 import { HALONG } from "./halong";
 import { KYOTO } from "./kyoto";
@@ -31,4 +32,4 @@ export const SEASON_1: Episode[] = [MOROCCO, EGYPT, TANZANIA, VICTORIA_FALLS, OK
 export const SEASON_2: Episode[] = [CARTAGENA, GALAPAGOS, MACHUPICCHU, UYUNI, ATACAMA, IGUAZU, PATAGONIA];
 
 /** Season 3 · Postcards From Asia, in travel order (Kyoto → …). */
-export const SEASON_3: Episode[] = [KYOTO, HALONG, ANGKOR, CHIANGMAI, BALI];
+export const SEASON_3: Episode[] = [KYOTO, HALONG, ANGKOR, CHIANGMAI, BALI, KATHMANDU];

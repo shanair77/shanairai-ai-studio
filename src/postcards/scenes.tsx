@@ -229,8 +229,20 @@ const NepalFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border =
   </svg>
 );
 
+const IndiaFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
+  <svg width={w} height={(w * 2) / 3} viewBox="0 0 90 60" style={{ border: `3px solid ${border}` }}>
+    <rect width="90" height="60" fill="#fff" />
+    <rect width="90" height="20" fill="#ff9933" />
+    <rect y="40" width="90" height="20" fill="#138808" />
+    <circle cx="45" cy="30" r="8" fill="none" stroke="#000080" strokeWidth="1.6" />
+    <path d="M45 22 V38 M37 30 H53 M39.3 24.3 L50.7 35.7 M50.7 24.3 L39.3 35.7" stroke="#000080" strokeWidth="0.8" />
+  </svg>
+);
+
 const OneFlag: React.FC<{ country: FlagId; w?: number; border?: string }> = ({ country, w, border }) =>
-  country === "nepal" ? (
+  country === "india" ? (
+    <IndiaFlag w={w} border={border} />
+  ) : country === "nepal" ? (
     <NepalFlag w={w} border={border} />
   ) : country === "indonesia" ? (
     <IndonesiaFlag w={w} border={border} />
@@ -1385,6 +1397,11 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
                 <path d="M 1 17 Q 8 13 14 15 Q 20 17 24 14" fill="none" stroke="#3f7d4f" strokeWidth={2} strokeLinecap="round" />
                 <path d="M 4 12 Q 10 8 15 10 Q 19 12 22 10" fill="none" stroke="#5a9a5f" strokeWidth={2} strokeLinecap="round" />
                 <path d="M 7 7 Q 12 3 18 5" fill="none" stroke="#7cb56f" strokeWidth={2} strokeLinecap="round" />
+              </>
+            ) : ep.next.doodle === "taj" ? (
+              <>
+                <path d="M 8 10 Q 8 5 13 2 Q 18 5 18 10 L 20 10 L 20 17 L 6 17 L 6 10 Z" fill="#fdf8ee" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
+                <path d="M 2 17 L 2 6 M 24 17 L 24 6" stroke={INK} strokeWidth={1.3} strokeLinecap="round" />
               </>
             ) : ep.next.doodle === "tortoise" ? (
               <>

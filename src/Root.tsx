@@ -63,6 +63,7 @@ import {
   ANGKOR,
   CHIANGMAI,
   BALI,
+  KATHMANDU,
   PATAGONIA,
   IGUAZU,
   ATACAMA,
@@ -357,6 +358,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ episode: BALI }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsKathmandu"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(KATHMANDU)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: KATHMANDU }}
         calculateMetadata={calculateEpisodeMetadata}
       />
       <Composition
