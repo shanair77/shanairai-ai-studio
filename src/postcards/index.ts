@@ -14,6 +14,7 @@ export { ATACAMA } from "./atacama";
 export { IGUAZU } from "./iguazu";
 export { PATAGONIA } from "./patagonia";
 export { KYOTO } from "./kyoto";
+export { HALONG } from "./halong";
 export { UYUNI } from "./uyuni";
 export { PostcardsSeason, calculateSeasonMetadata, seasonChapters, seasonFrames, END_CARD_SECONDS } from "./Journal";
 export type { SeasonProps } from "./Journal";

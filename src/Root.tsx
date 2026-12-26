@@ -59,6 +59,7 @@ import {
   MACHUPICCHU,
   UYUNI,
   KYOTO,
+  HALONG,
   PATAGONIA,
   IGUAZU,
   ATACAMA,
@@ -313,6 +314,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ episode: KYOTO }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsHaLong"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(HALONG)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: HALONG }}
         calculateMetadata={calculateEpisodeMetadata}
       />
       <Composition
