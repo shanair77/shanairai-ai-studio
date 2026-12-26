@@ -247,3 +247,4 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 | 01 · Kyoto | https://youtu.be/70axnQnY5ko | Scheduled: December 28, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
 | 02 · Ha Long Bay | https://youtu.be/wyhf6ssGGmw | Scheduled: December 29, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
 | 03 · Angkor | https://youtu.be/WdI5qaIp1c8 | Scheduled: December 30, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
+| 04 · Chiang Mai | https://youtu.be/DjlGhZFvJHU | Scheduled: December 31, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
