@@ -22,6 +22,7 @@ import { JACK_BEANSTALK_COMPONENTS } from "./stories/jack-beanstalk";
 import { LITTLE_RED_HEN_COMPONENTS } from "./stories/little-red-hen";
 import { SLEEPING_BEAUTY_COMPONENTS } from "./stories/sleeping-beauty";
 import { BILLY_GOATS_COMPONENTS } from "./stories/billy-goats";
+import { CINDERELLA_COMPONENTS } from "./stories/cinderella";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -266,6 +267,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "big", from: 0.4, zoom: 0.82, focusX: 1010 },
         { scene: "please", from: 1, to: 11.4, zoom: 0.85, focusX: 990 },
         { scene: "moral", to: 10.5, zoom: 0.75, focusX: 960 },
+      ],
+    },
+  },
+  CinderellaStory: {
+    title: { en: "Cinderella (2026 Edition)", es: "La Cenicienta (Edición 2026)" },
+    components: CINDERELLA_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/cinderella/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "IT'S MIDNIGHT?!", es: "¿¡LAS DOCE!?" },
+      segments: [
+        { scene: "midnight", from: 0.2, to: 11.4, zoom: 0.65, focusX: 960 },
+        { scene: "magic", from: 0.4, to: 12.5, zoom: 0.66, focusX: 890 },
+        { scene: "try", from: 3.5, zoom: 0.62, focusX: 990 },
+        { scene: "moral", to: 10.5, zoom: 0.62, focusX: 1020 },
       ],
     },
   },

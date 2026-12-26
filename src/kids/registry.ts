@@ -38,6 +38,8 @@ import { SleepingBeautyStory, SleepingBeautyThumbnail, defaultSleepingBeautyStor
 import { SCENES as SLEEPING_BEAUTY_SCENES } from "./stories/sleeping-beauty/story";
 import { BillyGoatsStory, BillyGoatsThumbnail, defaultBillyGoatsStoryProps } from "./stories/billy-goats";
 import { SCENES as BILLY_GOATS_SCENES } from "./stories/billy-goats/story";
+import { CinderellaStory, CinderellaThumbnail, defaultCinderellaStoryProps } from "./stories/cinderella";
+import { SCENES as CINDERELLA_SCENES } from "./stories/cinderella/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -177,5 +179,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultBillyGoatsStoryProps,
     scenes: BILLY_GOATS_SCENES,
     Thumbnail: BillyGoatsThumbnail,
+  },
+  {
+    id: "CinderellaStory",
+    title: "Cinderella",
+    component: CinderellaStory,
+    defaultProps: defaultCinderellaStoryProps,
+    scenes: CINDERELLA_SCENES,
+    Thumbnail: CinderellaThumbnail,
   },
 ];
