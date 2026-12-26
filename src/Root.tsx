@@ -69,6 +69,7 @@ import {
   IGUAZU,
   ATACAMA,
   SEASON_2,
+  SEASON_3,
   PostcardsThumbnail,
   PostcardsBanner,
   calculateEpisodeMetadata,
@@ -406,6 +407,34 @@ export const RemotionRoot: React.FC = () => {
             "postcards/galapagos/plates/iguanas.jpg",
             "postcards/iguazu/plates/falls-plate.jpg",
             "postcards/patagonia/plates/towers-plate.jpg",
+          ],
+        }}
+      />
+      <Composition
+        id="PostcardsSeason3"
+        component={PostcardsSeason}
+        durationInFrames={seasonFrames(SEASON_3)}
+        fps={POSTCARDS_FPS}
+        width={1920}
+        height={1080}
+        defaultProps={{ episodes: SEASON_3 }}
+        calculateMetadata={calculateSeasonMetadata}
+      />
+      <Still
+        id="PostcardsSeason3Thumbnail"
+        component={PostcardsThumbnail}
+        width={1280}
+        height={720}
+        defaultProps={{
+          episodes: SEASON_3,
+          title: "ASIA",
+          subtitle: "in 8 minutes",
+          season: "Season 3",
+          photos: [
+            "postcards/kyoto/plates/torii.jpg",
+            "postcards/halong/plates/junk.jpg",
+            "postcards/kathmandu/plates/stupa.jpg",
+            "postcards/agra/plates/sunrise.jpg",
           ],
         }}
       />

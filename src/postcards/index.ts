@@ -23,6 +23,6 @@ export { HALONG } from "./halong";
 export { UYUNI } from "./uyuni";
 export { PostcardsSeason, calculateSeasonMetadata, seasonChapters, seasonFrames, END_CARD_SECONDS } from "./Journal";
 export type { SeasonProps } from "./Journal";
-export { SEASON_1, SEASON_2 } from "./seasons";
+export { SEASON_1, SEASON_2, SEASON_3 } from "./seasons";
 export { PostcardsBanner, PostcardsThumbnail } from "./Thumbnail";
 export type { ThumbnailProps } from "./Thumbnail";
