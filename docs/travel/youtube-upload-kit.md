@@ -239,3 +239,9 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 - **Upload copy:** the 451 MB render was re-encoded to 78 MB to fit Make's 100 MB limit.
 - **Thumbnail:** the `PostcardsSeason2Thumbnail` still, sent through the same Make run.
 - The Season 2 Shorts' descriptions do not link to this video yet.
+
+## Season 3 · Postcards From Asia
+
+| Short | Video | Posted |
+|---|---|---|
+| 01 · Kyoto | https://youtu.be/70axnQnY5ko | Scheduled: December 28, 2026, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
