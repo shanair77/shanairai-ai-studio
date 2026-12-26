@@ -41,6 +41,26 @@ const SA_X = 200 / 70;
 const SA_Y = 220 / 72;
 const southAmericaProj = (lon: number, lat: number) => ({ x: 31 + (lon + 82) * SA_X, y: 4 + (13 - lat) * SA_Y });
 
+/** Simplified Asian coastlines: the mainland, then Japan and the larger islands, as separate rings. */
+const ASIA_COASTS: [number, number][][] = [
+  [
+    [66, 25.3], [70, 21], [72.8, 19], [73.5, 16], [75, 12], [77.5, 8.1], [79.8, 10.3], [80.3, 13.5], [85, 19.5], [88, 21.7], [91.8, 22.3], [94.3, 16],
+    [97.6, 16.5], [98.3, 8], [103.5, 1.3], [103.4, 4.5], [100.4, 7.5], [99.5, 11], [100.9, 13.5], [102.5, 11.8], [104.8, 8.6], [109.3, 11.5], [108.8, 15.5],
+    [105.9, 19], [108, 21.5], [113.5, 22.3], [118, 24.5], [121.9, 30.9], [119.2, 35], [122.5, 37.2], [118, 39], [121.5, 39], [124.5, 39.8],
+    [126.5, 34.5], [129.4, 35.5], [128.4, 38.6], [132, 43], [140, 48], [140, 50], [66, 50],
+  ],
+  [[130.2, 33.5], [132.5, 34.3], [135, 34.6], [136.9, 37.3], [140, 40.5], [141.5, 41.4], [142, 39], [140.8, 35.7], [137, 34.6], [135.5, 33.5], [131.5, 31.4], [130.2, 31.3]],
+  [[140, 42], [141.8, 45.4], [145.5, 43.3], [143.2, 42], [140.8, 41.8]],
+  [[95.3, 5.5], [98.7, 3.7], [104, -1], [106, -3], [105.8, -5.8], [102, -4], [98.5, 1.7]],
+  [[105.3, -6.8], [110.5, -6.9], [114.5, -8], [114.4, -8.7], [108, -7.7], [105.5, -6.8]],
+  [[109, 1.5], [113, 3], [116.8, 7], [119, 5.2], [117.5, 1], [116.5, -3.5], [110.2, -2.9]],
+  [[120, 18.5], [122.2, 18.5], [122, 14], [124, 12.5], [126.5, 7], [122, 7], [123, 10.5], [120, 14.5]],
+];
+
+// A wider continent than the other two, so it is drawn a little smaller to fit the same box.
+const AS_K = 200 / 84;
+const asiaProj = (lon: number, lat: number) => ({ x: (lon - 64) * AS_K, y: 40 + (50 - lat) * AS_K });
+
 const toPath = (coast: [number, number][], p: Region["proj"]) =>
   coast
     .map(([lo, la], i) => {
@@ -58,6 +78,7 @@ export const REGIONS: Record<RegionId, Region> = {
     path: toPath(SOUTH_AMERICA_COAST, southAmericaProj),
     proj: southAmericaProj,
   },
+  asia: { id: "asia", name: "Asia", stamp: "ASIA", path: ASIA_COASTS.map((c) => toPath(c, asiaProj)).join(" "), proj: asiaProj },
 };
 
 /** The region an episode is drawn on (Season 1 episodes leave it out and get Africa). */

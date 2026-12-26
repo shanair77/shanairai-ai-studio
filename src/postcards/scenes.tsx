@@ -184,8 +184,17 @@ const PeruFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = 
   </svg>
 );
 
+const JapanFlag: React.FC<{ w?: number; border?: string }> = ({ w = 96, border = "transparent" }) => (
+  <StripeFlag w={w} border={border}>
+    <rect width={90} height={60} fill="#ffffff" />
+    <circle cx={45} cy={30} r={18} fill="#bc002d" />
+  </StripeFlag>
+);
+
 const OneFlag: React.FC<{ country: FlagId; w?: number; border?: string }> = ({ country, w, border }) =>
-  country === "bolivia" || country === "chile" || country === "argentina" || country === "brazil" ? (
+  country === "japan" ? (
+    <JapanFlag w={w} border={border} />
+  ) : country === "bolivia" || country === "chile" || country === "argentina" || country === "brazil" ? (
     <SouthFlag country={country} w={w ?? 96} border={border ?? "transparent"} />
   ) : country === "peru" ? (
     <PeruFlag w={w} border={border} />
@@ -1307,6 +1316,11 @@ export const NextScene: React.FC<{ ep: Episode }> = ({ ep }) => {
               <>
                 <path d="M 1 16 L 2 8 L 6 10 L 8 3 L 12 8 L 15 2 L 18 9 L 22 7 L 23 16 Z" fill="#cfeaf5" stroke={INK} strokeWidth={0.8} strokeLinejoin="round" />
                 <path d="M 0 17 L 24 17" stroke="#5b9bd5" strokeWidth={1.6} strokeLinecap="round" />
+              </>
+            ) : ep.next.doodle === "karst" ? (
+              <>
+                <path d="M 1 16 Q 2 3 6 5 Q 9 7 9 16 Z M 10 16 Q 11 0 15 2 Q 18 5 17 16 Z M 18 16 Q 19 8 22 9 Q 24 11 24 16 Z" fill="#6f9a52" stroke={INK} strokeWidth={0.9} strokeLinejoin="round" />
+                <path d="M 0 17 L 25 17" stroke="#5b9bd5" strokeWidth={1.6} strokeLinecap="round" />
               </>
             ) : ep.next.doodle === "tortoise" ? (
               <>

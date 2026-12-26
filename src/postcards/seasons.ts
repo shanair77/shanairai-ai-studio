@@ -11,6 +11,7 @@ import { ATACAMA } from "./atacama";
 import { IGUAZU } from "./iguazu";
 import { PATAGONIA } from "./patagonia";
 import { UYUNI } from "./uyuni";
+import { KYOTO } from "./kyoto";
 import { MACHUPICCHU } from "./machupicchu";
 import { EGYPT } from "./egypt";
 import { MOROCCO } from "./morocco";
@@ -24,3 +25,6 @@ export const SEASON_1: Episode[] = [MOROCCO, EGYPT, TANZANIA, VICTORIA_FALLS, OK
 
 /** Season 2 · Postcards From South America, in travel order (Cartagena → …). */
 export const SEASON_2: Episode[] = [CARTAGENA, GALAPAGOS, MACHUPICCHU, UYUNI, ATACAMA, IGUAZU, PATAGONIA];
+
+/** Season 3 · Postcards From Asia, in travel order (Kyoto → …). */
+export const SEASON_3: Episode[] = [KYOTO];

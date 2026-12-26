@@ -58,6 +58,7 @@ import {
   GALAPAGOS,
   MACHUPICCHU,
   UYUNI,
+  KYOTO,
   PATAGONIA,
   IGUAZU,
   ATACAMA,
@@ -302,6 +303,16 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
         defaultProps={{ episode: PATAGONIA }}
+        calculateMetadata={calculateEpisodeMetadata}
+      />
+      <Composition
+        id="PostcardsKyoto"
+        component={PostcardsEpisode}
+        durationInFrames={episodeFrames(KYOTO)}
+        fps={POSTCARDS_FPS}
+        width={1080}
+        height={1920}
+        defaultProps={{ episode: KYOTO }}
         calculateMetadata={calculateEpisodeMetadata}
       />
       <Composition
