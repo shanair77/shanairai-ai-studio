@@ -8,7 +8,8 @@ import type { Beat, Episode } from "./types";
 const C = "postcards/kyoto";
 const vo = (n: number) => `${C}/vo/0${n}.mp3`;
 const sound = (name: string, volume: number) => ({ src: `${C}/sfx/${name}.mp3`, volume });
-const plate = (name: string, motion: "push" | "pan" | "tilt"): Beat["visual"] => ({ kind: "plate", src: `${C}/plates/${name}.jpg`, motion });
+/** Every clip is 5 s; it is slowed to as little as half speed to fill its beat. */
+const clip = (name: string): Beat["visual"] => ({ kind: "clip", src: `${C}/clips/${name}.mp4`, still: `${C}/clips/${name}-last.jpg`, seconds: 5, minRate: 0.5 });
 
 export const KYOTO: Episode = {
   series: "Postcards From Asia",
@@ -62,7 +63,7 @@ export const KYOTO: Episode = {
       vo: vo(2),
       voSeconds: 7.63,
       minSeconds: 9,
-      visual: { kind: "clip", src: `${C}/clips/torii.mp4`, still: `${C}/clips/torii-last.jpg`, seconds: 5, minRate: 0.6 },
+      visual: clip("torii"),
       place: "Fushimi Inari",
       note: { label: "Did you know?", text: "Look on the back of a gate: donors' names and dates are written there." },
       ambient: sound("birds", 0.75),
@@ -73,7 +74,7 @@ export const KYOTO: Episode = {
       vo: vo(3),
       voSeconds: 6.77,
       minSeconds: 8.5,
-      visual: plate("bamboo", "tilt"),
+      visual: clip("bamboo"),
       place: "Arashiyama",
       note: { label: "Local tip", text: "The grove is busiest from about 10 in the morning to 4 in the afternoon." },
       ambient: sound("grass", 0.85),
@@ -84,7 +85,7 @@ export const KYOTO: Episode = {
       vo: vo(4),
       voSeconds: 9.4,
       minSeconds: 10.5,
-      visual: plate("kiyomizu", "push"),
+      visual: clip("kiyomizu"),
       place: "Kiyomizu-dera",
       note: { label: "Did you know?", text: "The temple has been on the UNESCO World Heritage list since 1994." },
       ambient: sound("wind", 0.6),
@@ -95,7 +96,7 @@ export const KYOTO: Episode = {
       vo: vo(5),
       voSeconds: 8.44,
       minSeconds: 9.5,
-      visual: plate("lanterns", "push"),
+      visual: clip("lanterns"),
       place: "Gion",
       note: { label: "Respect", text: "Signs post a ¥10,000 penalty for entering or photographing on private lanes." },
       ambient: sound("night", 0.85),
@@ -106,7 +107,7 @@ export const KYOTO: Episode = {
       vo: vo(6),
       voSeconds: 7.39,
       minSeconds: 8.5,
-      visual: plate("bamboo", "push"),
+      visual: clip("bamboo"),
       place: "Getting around",
       note: { label: "Money", text: "Lodging tax since March 2026: ¥200 to ¥10,000, by room price." },
       ambient: sound("grass", 0.6),

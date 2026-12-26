@@ -18,4 +18,4 @@ Left out on purpose: the number of gates, the Kiyomizu entry fee and the departu
 
 ## Pictures
 
-Four paintings (`plates/`). The gate shot is a Seedance 2.5 480p clip made in Claude Cowork; the others move in code until their clips arrive.
+Four Seedance 2.5 480p clips made in Claude Cowork (`clips/`): gates, bamboo, Kiyomizu-dera and the Gion lanterns. The opening hook uses the Kiyomizu painting (`plates/`).
