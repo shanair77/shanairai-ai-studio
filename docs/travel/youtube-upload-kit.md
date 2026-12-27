@@ -237,8 +237,8 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 
 - **Live:** https://youtu.be/0MMNp7mFG8o, "South America in 11 Minutes: Cartagena to Patagonia | Postcards From South America · Season 2", posted December 26, 2026: public, not made for kids, chapters in the description.
 - **Upload copy:** the 451 MB render was re-encoded to 78 MB to fit Make's 100 MB limit.
-- **Thumbnail:** the `PostcardsSeason2Thumbnail` still was sent through the same Make run, but YouTube rejected it (403, no permission to set custom thumbnails). Add it in YouTube Studio once the channel is phone-verified.
-- The Season 2 Shorts' descriptions do not link to this video yet.
+- **Thumbnail:** the `PostcardsSeason2Thumbnail` still was sent through the same Make run, but YouTube rejected it (403, no permission to set custom thumbnails). Add it in YouTube Studio. The phone number already shows as verified, so the cause of the rejection is unknown.
+- All seven Season 2 Shorts' descriptions link to this video (updated December 27, 2026, through Make 7421498).
 
 ## Season 3 · Postcards From Asia
 
@@ -256,5 +256,5 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 
 - **Scheduled:** https://youtu.be/O76g00G9Q3g, "Asia in 8 Minutes: Kyoto to Agra | Postcards From Asia · Season 3", January 4, 2027, 11:00 AM ET (uploaded private with publish_at, through Make 7322141): not made for kids, chapters in the description.
 - **Upload copy:** the 155 MB render was re-encoded to 79 MB to fit Make's 100 MB limit.
-- **Thumbnail:** YouTube rejected it (403, the account does not have permission to set custom thumbnails). Verify the channel by phone, then add the `PostcardsSeason3Thumbnail` still in YouTube Studio.
-- The Season 3 Shorts' descriptions do not link to this video yet.
+- **Thumbnail:** YouTube rejected it (403, the account does not have permission to set custom thumbnails). Add the `PostcardsSeason3Thumbnail` still in YouTube Studio. The phone number already shows as verified, so the cause of the rejection is unknown.
+- All seven Season 3 Shorts' descriptions link to this video as "out January 4" (updated December 27, 2026, through Make 7421498; the scheduled release times are unchanged). After January 4 the wording can change to "Watch the full Season 3".
