@@ -251,3 +251,10 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 | 05 · Bali | https://youtu.be/EOCIEkiRcA0 | Scheduled: January 1, 2027, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
 | 06 · Kathmandu | https://youtu.be/zPL0cNq8PY0 | Scheduled: January 2, 2027, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
 | 07 · Agra | https://youtu.be/BKHujLFGVhc | Scheduled: January 3, 2027, 11:00 AM ET (uploaded private with publish_at, through Make 7322141) |
+
+## Season 3 full video (posted through Make)
+
+- **Scheduled:** https://youtu.be/O76g00G9Q3g, "Asia in 8 Minutes: Kyoto to Agra | Postcards From Asia · Season 3", January 4, 2027, 11:00 AM ET (uploaded private with publish_at, through Make 7322141): not made for kids, chapters in the description.
+- **Upload copy:** the 155 MB render was re-encoded to 79 MB to fit Make's 100 MB limit.
+- **Thumbnail:** YouTube rejected it (403, the account does not have permission to set custom thumbnails). Verify the channel by phone, then add the `PostcardsSeason3Thumbnail` still in YouTube Studio.
+- The Season 3 Shorts' descriptions do not link to this video yet.
