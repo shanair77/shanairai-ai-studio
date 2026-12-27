@@ -295,8 +295,8 @@ export const PACKAGING: Record<string, StoryPackaging> = {
       hook: { en: "SOUP FROM A ROCK?!", es: "¿¡SOPA DE PIEDRA!?" },
       segments: [
         { scene: "stone", from: 0.3, zoom: 0.66, focusX: 960 },
-        { scene: "carrot", from: 4, zoom: 0.66, focusX: 960 },
-        { scene: "feast", from: 3, zoom: 0.62, focusX: 960 },
+        { scene: "carrot", from: 8.2, zoom: 0.66, focusX: 960 },
+        { scene: "feast", from: 10.5, zoom: 0.62, focusX: 960 },
         { scene: "moral", to: 9, zoom: 0.62, focusX: 960 },
       ],
     },
