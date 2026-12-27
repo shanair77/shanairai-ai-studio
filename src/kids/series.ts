@@ -23,6 +23,7 @@ import { LITTLE_RED_HEN_COMPONENTS } from "./stories/little-red-hen";
 import { SLEEPING_BEAUTY_COMPONENTS } from "./stories/sleeping-beauty";
 import { BILLY_GOATS_COMPONENTS } from "./stories/billy-goats";
 import { CINDERELLA_COMPONENTS } from "./stories/cinderella";
+import { STONE_SOUP_COMPONENTS } from "./stories/stone-soup";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -282,6 +283,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "magic", from: 0.4, to: 12.5, zoom: 0.66, focusX: 890 },
         { scene: "try", from: 3.5, zoom: 0.62, focusX: 990 },
         { scene: "moral", to: 10.5, zoom: 0.62, focusX: 1020 },
+      ],
+    },
+  },
+  StoneSoupStory: {
+    title: { en: "Stone Soup (2026 Edition)", es: "La Sopa de Piedra (Edición 2026)" },
+    components: STONE_SOUP_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/stone-soup/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "SOUP FROM A ROCK?!", es: "¿¡SOPA DE PIEDRA!?" },
+      segments: [
+        { scene: "stone", from: 0.3, zoom: 0.66, focusX: 960 },
+        { scene: "carrot", from: 4, zoom: 0.66, focusX: 960 },
+        { scene: "feast", from: 3, zoom: 0.62, focusX: 960 },
+        { scene: "moral", to: 9, zoom: 0.62, focusX: 960 },
       ],
     },
   },

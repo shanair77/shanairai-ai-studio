@@ -40,6 +40,8 @@ import { BillyGoatsStory, BillyGoatsThumbnail, defaultBillyGoatsStoryProps } fro
 import { SCENES as BILLY_GOATS_SCENES } from "./stories/billy-goats/story";
 import { CinderellaStory, CinderellaThumbnail, defaultCinderellaStoryProps } from "./stories/cinderella";
 import { SCENES as CINDERELLA_SCENES } from "./stories/cinderella/story";
+import { StoneSoupStory, StoneSoupThumbnail, defaultStoneSoupStoryProps } from "./stories/stone-soup";
+import { SCENES as STONE_SOUP_SCENES } from "./stories/stone-soup/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -187,5 +189,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultCinderellaStoryProps,
     scenes: CINDERELLA_SCENES,
     Thumbnail: CinderellaThumbnail,
+  },
+  {
+    id: "StoneSoupStory",
+    title: "Stone Soup",
+    component: StoneSoupStory,
+    defaultProps: defaultStoneSoupStoryProps,
+    scenes: STONE_SOUP_SCENES,
+    Thumbnail: StoneSoupThumbnail,
   },
 ];
