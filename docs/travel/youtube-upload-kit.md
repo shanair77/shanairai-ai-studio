@@ -237,7 +237,7 @@ The "Full Season 1" line was left out of every Short's description until the Sea
 
 - **Live:** https://youtu.be/0MMNp7mFG8o, "South America in 11 Minutes: Cartagena to Patagonia | Postcards From South America · Season 2", posted December 26, 2026: public, not made for kids, chapters in the description.
 - **Upload copy:** the 451 MB render was re-encoded to 78 MB to fit Make's 100 MB limit.
-- **Thumbnail:** the `PostcardsSeason2Thumbnail` still, sent through the same Make run.
+- **Thumbnail:** the `PostcardsSeason2Thumbnail` still was sent through the same Make run, but YouTube rejected it (403, no permission to set custom thumbnails). Add it in YouTube Studio once the channel is phone-verified.
 - The Season 2 Shorts' descriptions do not link to this video yet.
 
 ## Season 3 · Postcards From Asia
