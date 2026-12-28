@@ -45,7 +45,8 @@ Short `cNZgIkA_tVw`); Goldilocks and the Three Bears as "Ricitos de Oro y los Tr
 `CDvVLQ9jJB8`); Cinderella as "La Cenicienta (Edición 2026)" (story `dQCw5Jd7xb0`, Short
 `n5mNDy_eCLQ`); Stone Soup as "La Sopa de Piedra (Edición 2026)" (story `wEN6_nGr_mo`, Short
 `KtwLb0xnunA`); The Frog Prince as "El Príncipe Rana (Edición 2026)" (story `woI0n2syZY4`, Short
-`3gdPCHkvAs8`).
+`3gdPCHkvAs8`); The Elves and the Shoemaker as "Los Duendes y el Zapatero (Edición 2026)" (story `0-EpDM_smT0`, Short
+`81zslBJ-isQ`).
 
 > Compilations: **Compilation01** (stories 1–5: Country Mouse, Tortoise and Hare, Lion and Mouse, Ant and
 > Grasshopper, Three Little Pigs), 2026-11-21: English `-P1mCfn8LiA` (11:17), Spanish `eQVKrx6BOIo` (11:51).
@@ -84,7 +85,7 @@ Short `cNZgIkA_tVw`); Goldilocks and the Three Bears as "Ricitos de Oro y los Tr
 | 17 | Cinderella | Perrault | town, palace ball | Fairy godmother turns a pumpkin into an electric carriage; the slipper is glass (Perrault), gown in our own pastel design (not the film's); kindness rewarded, stepsisters forgiven | done (Short: 57LODptqs0E; code `src/kids/stories/cinderella/`; Cinderella is a ginger cat, a round old owl godmother, self-driving pumpkin carriage, midnight alarm on a watch, Prince Theo the puppy searches by bicycle, stepsisters say sorry and share the chores) | 2026-12-27 | 93zYDnT0lwQ |
 | 18 | Stone Soup | European folk tale | neighbourhood street | A neighbourhood potluck organised on a community board / group chat; everyone brings one ingredient | done (Short: JpPX1zwkGb4; code `src/kids/stories/stone-soup/`; Ollie the raccoon on a cargo bike, solar stove, "Stone soup tonight!" on the neighbourhood board, a delivery robot brings salt) | 2026-12-27 | CL7hZb8vMuE |
 | 19 | The Frog Prince | Brothers Grimm | castle garden pond | The princess drops her golden ball (or smart watch) in the pond; keeping your promises; kind friendship ending | done (Short: 85emLIc1IJI; code `src/kids/stories/frog-prince/`; Poppy the panda princess, Fergus the frog, a robot helper who can't swim, the promise saved on her watch, scooter getaway, no throwing: she keeps her promise, says sorry, and he turns into a lion-cub prince) | 2026-12-28 | zWAOrcaIw0w |
-| 20 | The Elves and the Shoemaker | Brothers Grimm | cozy sneaker workshop at night | The shoemaker makes sneakers; the elves design colourful ones with a 3D printer | todo | | |
+| 20 | The Elves and the Shoemaker | Brothers Grimm | cozy sneaker workshop at night | The shoemaker makes sneakers; the elves design colourful ones with a 3D printer | done (Short: 2XH-LSRHY0E; code `src/kids/stories/elves-shoemaker/`; Mo the mole, elves Tilly and Tock, a 3D printer for soles, delivery robot pick-ups, thank-you sneakers and hoodies) | 2026-12-28 | kGclc0IF7vU |
 | 21 | Rapunzel | Brothers Grimm | tower in a forest | Rapunzel learns everything from books in her tower and talks to birds; a kind friend helps her find the way out; gentle, no blinding | todo | | |
 | 22 | The Ugly Duckling | Hans Christian Andersen | city pond through the seasons | Being different and kindness; ducklings at a city park pond with joggers and bikes | todo | | |
 | 23 | Thumbelina | Hans Christian Andersen | flower garden, pond, meadow | Tiny Thumbelina rides on a drone-sized dragonfly; finding where you belong; gentle animals, happy ending | todo | | |
