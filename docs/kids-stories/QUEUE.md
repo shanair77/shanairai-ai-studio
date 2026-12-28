@@ -44,7 +44,8 @@ Short `cNZgIkA_tVw`); Goldilocks and the Three Bears as "Ricitos de Oro y los Tr
 `8Qn4fI77AGE`); The Three Billy Goats Gruff as "Los Tres Chivitos (Edición 2026)" (story `GF7wuEXCdCU`, Short
 `CDvVLQ9jJB8`); Cinderella as "La Cenicienta (Edición 2026)" (story `dQCw5Jd7xb0`, Short
 `n5mNDy_eCLQ`); Stone Soup as "La Sopa de Piedra (Edición 2026)" (story `wEN6_nGr_mo`, Short
-`KtwLb0xnunA`).
+`KtwLb0xnunA`); The Frog Prince as "El Príncipe Rana (Edición 2026)" (story `woI0n2syZY4`, Short
+`3gdPCHkvAs8`).
 
 > Compilations: **Compilation01** (stories 1–5: Country Mouse, Tortoise and Hare, Lion and Mouse, Ant and
 > Grasshopper, Three Little Pigs), 2026-11-21: English `-P1mCfn8LiA` (11:17), Spanish `eQVKrx6BOIo` (11:51).
@@ -82,7 +83,7 @@ Short `cNZgIkA_tVw`); Goldilocks and the Three Bears as "Ricitos de Oro y los Tr
 | 16 | The Three Billy Goats Gruff | Norwegian folk tale | bridge over a stream | Troll is a grumpy bridge-keeper with a toll gate who just wants manners; goats on scooters; friendly ending | done (Short: zvhSYLOTsDU; code `src/kids/stories/billy-goats/`; goats on scooters, a tablet map, Grumbo's talking toll gate waiting for the magic words, Big Gruff says hello and please, lonely troll joins the picnic and paints "Friends cross free!") | 2026-12-25 | X95IgnS7BUc |
 | 17 | Cinderella | Perrault | town, palace ball | Fairy godmother turns a pumpkin into an electric carriage; the slipper is glass (Perrault), gown in our own pastel design (not the film's); kindness rewarded, stepsisters forgiven | done (Short: 57LODptqs0E; code `src/kids/stories/cinderella/`; Cinderella is a ginger cat, a round old owl godmother, self-driving pumpkin carriage, midnight alarm on a watch, Prince Theo the puppy searches by bicycle, stepsisters say sorry and share the chores) | 2026-12-27 | 93zYDnT0lwQ |
 | 18 | Stone Soup | European folk tale | neighbourhood street | A neighbourhood potluck organised on a community board / group chat; everyone brings one ingredient | done (Short: JpPX1zwkGb4; code `src/kids/stories/stone-soup/`; Ollie the raccoon on a cargo bike, solar stove, "Stone soup tonight!" on the neighbourhood board, a delivery robot brings salt) | 2026-12-27 | CL7hZb8vMuE |
-| 19 | The Frog Prince | Brothers Grimm | castle garden pond | The princess drops her golden ball (or smart watch) in the pond; keeping your promises; kind friendship ending | todo | | |
+| 19 | The Frog Prince | Brothers Grimm | castle garden pond | The princess drops her golden ball (or smart watch) in the pond; keeping your promises; kind friendship ending | done (Short: 85emLIc1IJI; code `src/kids/stories/frog-prince/`; Poppy the panda princess, Fergus the frog, a robot helper who can't swim, the promise saved on her watch, scooter getaway, no throwing: she keeps her promise, says sorry, and he turns into a lion-cub prince) | 2026-12-28 | zWAOrcaIw0w |
 | 20 | The Elves and the Shoemaker | Brothers Grimm | cozy sneaker workshop at night | The shoemaker makes sneakers; the elves design colourful ones with a 3D printer | todo | | |
 | 21 | Rapunzel | Brothers Grimm | tower in a forest | Rapunzel learns everything from books in her tower and talks to birds; a kind friend helps her find the way out; gentle, no blinding | todo | | |
 | 22 | The Ugly Duckling | Hans Christian Andersen | city pond through the seasons | Being different and kindness; ducklings at a city park pond with joggers and bikes | todo | | |
