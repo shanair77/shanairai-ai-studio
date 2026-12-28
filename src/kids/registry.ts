@@ -44,6 +44,8 @@ import { StoneSoupStory, StoneSoupThumbnail, defaultStoneSoupStoryProps } from "
 import { SCENES as STONE_SOUP_SCENES } from "./stories/stone-soup/story";
 import { FrogPrinceStory, FrogPrinceThumbnail, defaultFrogPrinceStoryProps } from "./stories/frog-prince";
 import { SCENES as FROG_PRINCE_SCENES } from "./stories/frog-prince/story";
+import { ElvesShoemakerStory, ElvesShoemakerThumbnail, defaultElvesShoemakerStoryProps } from "./stories/elves-shoemaker";
+import { SCENES as ELVES_SHOEMAKER_SCENES } from "./stories/elves-shoemaker/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -207,5 +209,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultFrogPrinceStoryProps,
     scenes: FROG_PRINCE_SCENES,
     Thumbnail: FrogPrinceThumbnail,
+  },
+  {
+    id: "ElvesShoemakerStory",
+    title: "The Elves and the Shoemaker",
+    component: ElvesShoemakerStory,
+    defaultProps: defaultElvesShoemakerStoryProps,
+    scenes: ELVES_SHOEMAKER_SCENES,
+    Thumbnail: ElvesShoemakerThumbnail,
   },
 ];

@@ -25,6 +25,7 @@ import { BILLY_GOATS_COMPONENTS } from "./stories/billy-goats";
 import { CINDERELLA_COMPONENTS } from "./stories/cinderella";
 import { STONE_SOUP_COMPONENTS } from "./stories/stone-soup";
 import { FROG_PRINCE_COMPONENTS } from "./stories/frog-prince";
+import { ELVES_SHOEMAKER_COMPONENTS } from "./stories/elves-shoemaker";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -317,6 +318,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
       ],
     },
   },
+  ElvesShoemakerStory: {
+    title: { en: "The Elves and the Shoemaker (2026 Edition)", es: "Los Duendes y el Zapatero (Edición 2026)" },
+    components: ELVES_SHOEMAKER_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/elves-shoemaker/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "WHO MADE THESE?!", es: "¿¡QUIÉN LOS HIZO?!" },
+      segments: [
+        { scene: "morning", from: 0.3, to: 13.4, zoom: 0.66, focusX: 820 },
+        { scene: "elves", from: 0.2, to: 16.6, zoom: 0.62, focusX: 900 },
+        { scene: "gift", from: 9.6, to: 18.3, zoom: 0.66, focusX: 850 },
+        { scene: "moral", to: 9, zoom: 0.58, focusX: 960 },
+      ],
+    },
+  },
 };
 
 export type CompilationSpec = {
@@ -346,5 +362,10 @@ export const COMPILATIONS: CompilationSpec[] = [
     id: "Compilation03",
     title: { en: "Bedtime Stories for Kids: Collection 3", es: "Cuentos para dormir: Colección 3" },
     storyIds: ["HanselGretelStory", "FoxStorkStory", "JackBeanstalkStory", "LittleRedHenStory", "SleepingBeautyStory"],
+  },
+  {
+    id: "Compilation04",
+    title: { en: "Bedtime Stories for Kids: Collection 4", es: "Cuentos para dormir: Colección 4" },
+    storyIds: ["BillyGoatsStory", "CinderellaStory", "StoneSoupStory", "FrogPrinceStory", "ElvesShoemakerStory"],
   },
 ];
