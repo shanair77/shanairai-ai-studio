@@ -55,7 +55,10 @@ Short `cNZgIkA_tVw`); Goldilocks and the Three Bears as "Ricitos de Oro y los Tr
 > (950k still came out at 105–111 MB, over the 100 MB Cloudinary limit).
 > **Compilation03** (stories 11–15: Hansel and Gretel, Fox and the Stork, Jack and the Beanstalk, Little Red
 > Hen, Sleeping Beauty), 2026-12-23: English `B_uO0QUagPQ` (13:49), Spanish `tUzLV8VV_ac` (14:42). Re-encoded at
-> 700k video (82–87 MB). The next one is due after stories 16–20.
+> 700k video (82–87 MB).
+> **Compilation04** (stories 16–20: Billy Goats, Cinderella, Stone Soup, Frog Prince, Elves and the Shoemaker),
+> 2026-12-28: English `3w7DO6klQRc` (12:02), Spanish `2hUr-PF7IcQ` (12:41). Re-encoded at 800k / 750k video (84 MB).
+> Each compilation renders for ~50 min, so run each as its own background job. The next one is due after stories 21–25.
 >
 > Note (2026-12-23): the Make connector no longer offers `rpc_execute`/`searchVideos`. Check for duplicates with
 > the scenario run history, and read new video IDs from the `youtube: uploadVideo` module output
