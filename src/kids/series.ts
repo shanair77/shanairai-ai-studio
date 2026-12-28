@@ -24,6 +24,7 @@ import { SLEEPING_BEAUTY_COMPONENTS } from "./stories/sleeping-beauty";
 import { BILLY_GOATS_COMPONENTS } from "./stories/billy-goats";
 import { CINDERELLA_COMPONENTS } from "./stories/cinderella";
 import { STONE_SOUP_COMPONENTS } from "./stories/stone-soup";
+import { FROG_PRINCE_COMPONENTS } from "./stories/frog-prince";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -297,6 +298,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "stone", from: 0.3, zoom: 0.66, focusX: 960 },
         { scene: "carrot", from: 8.2, zoom: 0.66, focusX: 960 },
         { scene: "feast", from: 10.5, zoom: 0.62, focusX: 960 },
+        { scene: "moral", to: 9, zoom: 0.62, focusX: 960 },
+      ],
+    },
+  },
+  FrogPrinceStory: {
+    title: { en: "The Frog Prince (2026 Edition)", es: "El Príncipe Rana (Edición 2026)" },
+    components: FROG_PRINCE_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/frog-prince/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "A TALKING FROG?!", es: "¿¡UNA RANA HABLA!?" },
+      segments: [
+        { scene: "splash", from: 0.2, to: 11, zoom: 0.58, focusX: 960 },
+        { scene: "deal", from: 0.1, zoom: 0.66, focusX: 960 },
+        { scene: "magic", from: 4.6, zoom: 0.66, focusX: 920 },
         { scene: "moral", to: 9, zoom: 0.62, focusX: 960 },
       ],
     },

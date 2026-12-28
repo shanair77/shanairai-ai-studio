@@ -42,6 +42,8 @@ import { CinderellaStory, CinderellaThumbnail, defaultCinderellaStoryProps } fro
 import { SCENES as CINDERELLA_SCENES } from "./stories/cinderella/story";
 import { StoneSoupStory, StoneSoupThumbnail, defaultStoneSoupStoryProps } from "./stories/stone-soup";
 import { SCENES as STONE_SOUP_SCENES } from "./stories/stone-soup/story";
+import { FrogPrinceStory, FrogPrinceThumbnail, defaultFrogPrinceStoryProps } from "./stories/frog-prince";
+import { SCENES as FROG_PRINCE_SCENES } from "./stories/frog-prince/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -197,5 +199,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultStoneSoupStoryProps,
     scenes: STONE_SOUP_SCENES,
     Thumbnail: StoneSoupThumbnail,
+  },
+  {
+    id: "FrogPrinceStory",
+    title: "The Frog Prince",
+    component: FrogPrinceStory,
+    defaultProps: defaultFrogPrinceStoryProps,
+    scenes: FROG_PRINCE_SCENES,
+    Thumbnail: FrogPrinceThumbnail,
   },
 ];
