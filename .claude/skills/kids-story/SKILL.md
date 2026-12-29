@@ -236,7 +236,9 @@ step. Otherwise (it is set up as of 2026-11-18), do this for every new story:
    order, same tags like `[whispering]`). Keep caption chunks in step with the English ones.
 2. Record with voice `KUvfKweuqSul0lbDIZUB` ("Diana – Cálida, Expresiva y Profesional"),
    `eleven_v4`, one take per scene, one flow named "<Spanish title> (narración)". Download to
-   `public/kids/<slug>/esNN.mp3` and ffprobe each.
+   `public/kids/<slug>/esNN.mp3`. Then run `scripts/kids-loudness.sh public/kids/<slug>` (the
+   Spanish voice records about 8 dB quieter than the English one; the owner asked for it to be
+   raised, 2026-12-29) and ffprobe each file after that.
 3. Add an `es: { vo, voSeconds, captions, spoken? }` block to every scene. Cues stay written
    against the English text; they scale automatically.
 4. Render `<Id>Es`, `<Id>ShortEs` and `<Id>ThumbnailEs` the same way, look at a few stills,
