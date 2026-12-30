@@ -48,6 +48,8 @@ import { ElvesShoemakerStory, ElvesShoemakerThumbnail, defaultElvesShoemakerStor
 import { SCENES as ELVES_SHOEMAKER_SCENES } from "./stories/elves-shoemaker/story";
 import { RapunzelStory, RapunzelThumbnail, defaultRapunzelStoryProps } from "./stories/rapunzel";
 import { SCENES as RAPUNZEL_SCENES } from "./stories/rapunzel/story";
+import { UglyDucklingStory, UglyDucklingThumbnail, defaultUglyDucklingStoryProps } from "./stories/ugly-duckling";
+import { SCENES as UGLY_DUCKLING_SCENES } from "./stories/ugly-duckling/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -227,5 +229,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultRapunzelStoryProps,
     scenes: RAPUNZEL_SCENES,
     Thumbnail: RapunzelThumbnail,
+  },
+  {
+    id: "UglyDucklingStory",
+    title: "The Ugly Duckling",
+    component: UglyDucklingStory,
+    defaultProps: defaultUglyDucklingStoryProps,
+    scenes: UGLY_DUCKLING_SCENES,
+    Thumbnail: UglyDucklingThumbnail,
   },
 ];

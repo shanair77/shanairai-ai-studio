@@ -27,6 +27,7 @@ import { STONE_SOUP_COMPONENTS } from "./stories/stone-soup";
 import { FROG_PRINCE_COMPONENTS } from "./stories/frog-prince";
 import { ELVES_SHOEMAKER_COMPONENTS } from "./stories/elves-shoemaker";
 import { RAPUNZEL_COMPONENTS } from "./stories/rapunzel";
+import { UGLY_DUCKLING_COMPONENTS } from "./stories/ugly-duckling";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -330,7 +331,7 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "morning", from: 0.3, to: 13.4, zoom: 0.66, focusX: 820 },
         { scene: "elves", from: 0.2, to: 16.6, zoom: 0.62, focusX: 900 },
         { scene: "gift", from: 9.6, to: 18.3, zoom: 0.66, focusX: 850 },
-        { scene: "moral", to: 9, zoom: 0.58, focusX: 960 },
+        { scene: "moral", to: 10.5, zoom: 0.58, focusX: 960 },
       ],
     },
   },
@@ -346,6 +347,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "kit", from: 0.2, to: 15, zoom: 0.66, focusX: 1040 },
         { scene: "door", from: 3.5, zoom: 0.66, focusX: 1000 },
         { scene: "moral", to: 10, zoom: 0.58, focusX: 960 },
+      ],
+    },
+  },
+  UglyDucklingStory: {
+    title: { en: "The Ugly Duckling (2026 Edition)", es: "El Patito Feo (Edición 2026)" },
+    components: UGLY_DUCKLING_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/ugly-duckling/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "WHOSE EGG IS THAT?!", es: "¿¡DE QUIÉN ES ESE HUEVO!?" },
+      segments: [
+        { scene: "hatch", from: 6, zoom: 0.62, focusX: 915 },
+        { scene: "winter", from: 6, zoom: 0.66, focusX: 1100 },
+        { scene: "swan", from: 3, zoom: 0.66, focusX: 1050 },
+        { scene: "moral", to: 10.5, zoom: 0.58, focusX: 960 },
       ],
     },
   },
