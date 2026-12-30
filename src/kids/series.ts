@@ -26,6 +26,7 @@ import { CINDERELLA_COMPONENTS } from "./stories/cinderella";
 import { STONE_SOUP_COMPONENTS } from "./stories/stone-soup";
 import { FROG_PRINCE_COMPONENTS } from "./stories/frog-prince";
 import { ELVES_SHOEMAKER_COMPONENTS } from "./stories/elves-shoemaker";
+import { RAPUNZEL_COMPONENTS } from "./stories/rapunzel";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -330,6 +331,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "elves", from: 0.2, to: 16.6, zoom: 0.62, focusX: 900 },
         { scene: "gift", from: 9.6, to: 18.3, zoom: 0.66, focusX: 850 },
         { scene: "moral", to: 9, zoom: 0.58, focusX: 960 },
+      ],
+    },
+  },
+  RapunzelStory: {
+    title: { en: "Rapunzel (2026 Edition)", es: "Rapunzel (Edición 2026)" },
+    components: RAPUNZEL_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/rapunzel/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "SO MUCH HAIR?!", es: "¿¡TANTO PELO!?" },
+      segments: [
+        { scene: "tower", from: 8, zoom: 0.66, focusX: 1040 },
+        { scene: "kit", from: 0.2, to: 15, zoom: 0.66, focusX: 1040 },
+        { scene: "door", from: 3.5, zoom: 0.66, focusX: 1000 },
+        { scene: "moral", to: 10, zoom: 0.58, focusX: 960 },
       ],
     },
   },

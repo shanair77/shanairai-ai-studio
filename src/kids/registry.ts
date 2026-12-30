@@ -46,6 +46,8 @@ import { FrogPrinceStory, FrogPrinceThumbnail, defaultFrogPrinceStoryProps } fro
 import { SCENES as FROG_PRINCE_SCENES } from "./stories/frog-prince/story";
 import { ElvesShoemakerStory, ElvesShoemakerThumbnail, defaultElvesShoemakerStoryProps } from "./stories/elves-shoemaker";
 import { SCENES as ELVES_SHOEMAKER_SCENES } from "./stories/elves-shoemaker/story";
+import { RapunzelStory, RapunzelThumbnail, defaultRapunzelStoryProps } from "./stories/rapunzel";
+import { SCENES as RAPUNZEL_SCENES } from "./stories/rapunzel/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -217,5 +219,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultElvesShoemakerStoryProps,
     scenes: ELVES_SHOEMAKER_SCENES,
     Thumbnail: ElvesShoemakerThumbnail,
+  },
+  {
+    id: "RapunzelStory",
+    title: "Rapunzel",
+    component: RapunzelStory,
+    defaultProps: defaultRapunzelStoryProps,
+    scenes: RAPUNZEL_SCENES,
+    Thumbnail: RapunzelThumbnail,
   },
 ];
