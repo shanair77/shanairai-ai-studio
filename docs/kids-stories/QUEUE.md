@@ -48,7 +48,8 @@ Short `cNZgIkA_tVw`); Goldilocks and the Three Bears as "Ricitos de Oro y los Tr
 `3gdPCHkvAs8`); The Elves and the Shoemaker as "Los Duendes y el Zapatero (Edición 2026)" (story `0-EpDM_smT0`, Short
 `81zslBJ-isQ`); Rapunzel as "Rapunzel (Edición 2026)" (story `_6bdwe0lVCA`, Short
 `ND77-tWyXhA`); The Ugly Duckling as "El Patito Feo (Edición 2026)" (story `Bhyg4rlvE4o`, Short
-`slXlzn9k5y0`).
+`slXlzn9k5y0`); Thumbelina as "Pulgarcita (Edición 2026)" (story `rjDXl8DVLhA`, Short
+`KtaXzjIhgQE`).
 
 > Compilations: **Compilation01** (stories 1–5: Country Mouse, Tortoise and Hare, Lion and Mouse, Ant and
 > Grasshopper, Three Little Pigs), 2026-11-21: English `-P1mCfn8LiA` (11:17), Spanish `eQVKrx6BOIo` (11:51).
@@ -93,7 +94,7 @@ Short `cNZgIkA_tVw`); Goldilocks and the Three Bears as "Ricitos de Oro y los Tr
 | 20 | The Elves and the Shoemaker | Brothers Grimm | cozy sneaker workshop at night | The shoemaker makes sneakers; the elves design colourful ones with a 3D printer | done (Short: 2XH-LSRHY0E; code `src/kids/stories/elves-shoemaker/`; Mo the mole, elves Tilly and Tock, a 3D printer for soles, delivery robot pick-ups, thank-you sneakers and hoodies) | 2026-12-28 | kGclc0IF7vU |
 | 21 | Rapunzel | Brothers Grimm | tower in a forest | Rapunzel learns everything from books in her tower and talks to birds; a kind friend helps her find the way out; gentle, no blinding | done (Short: sJrZsPkkwSo; code `src/kids/stories/rapunzel/`; a little pony with a golden braid, Mrs. Thistle the goose, basket on the braid, Kit the library-delivery koala on a bike, a video tablet, a forgotten door under the ivy; nobody climbs the hair) | 2026-12-29 | tMEKA-uMXxo |
 | 22 | The Ugly Duckling | Hans Christian Andersen | city pond through the seasons | Being different and kindness; ducklings at a city park pond with joggers and bikes | done (Short: zIsjur6Svyo; code `src/kids/stories/ugly-duckling/`; a phone group photo, a park camera pings Ranger Bo the badger's tablet in the snow, Tilda the turtle, the ducklings say sorry) | 2026-12-30 | SrzaQ6hdczY |
-| 23 | Thumbelina | Hans Christian Andersen | flower garden, pond, meadow | Tiny Thumbelina rides on a drone-sized dragonfly; finding where you belong; gentle animals, happy ending | todo | | |
+| 23 | Thumbelina | Hans Christian Andersen | flower garden, pond, meadow | Tiny Thumbelina rides on a drone-sized dragonfly; finding where you belong; gentle animals, happy ending | done (Short: FUlhuULPf6E; code `src/kids/stories/thumbelina/`; Grandma Bea the rabbit and her garden camera, a tiny watch for calling home, Dot the dragonfly, Mr. Mole, the swallow, tiny friends with wings instead of a wedding) | 2026-12-30 | aUx_w2sSeng |
 | 24 | The Gingerbread Man | American folk tale | food-truck street → river | Runs past food trucks and a delivery robot; the fox offers a ride across the river | todo | | |
 | 25 | Henny Penny (The Sky Is Falling) | European folk tale | farmyard, acorn | The rumour spreads by group chat; moral echo: check before you share | todo | | |
 | 26 | The Dog and His Reflection | Aesop | bridge over a stream | Dog with a bone from the food truck sees himself in the stream; greed lesson | todo | | |
