@@ -50,6 +50,8 @@ import { RapunzelStory, RapunzelThumbnail, defaultRapunzelStoryProps } from "./s
 import { SCENES as RAPUNZEL_SCENES } from "./stories/rapunzel/story";
 import { UglyDucklingStory, UglyDucklingThumbnail, defaultUglyDucklingStoryProps } from "./stories/ugly-duckling";
 import { SCENES as UGLY_DUCKLING_SCENES } from "./stories/ugly-duckling/story";
+import { ThumbelinaStory, ThumbelinaThumbnail, defaultThumbelinaStoryProps } from "./stories/thumbelina";
+import { SCENES as THUMBELINA_SCENES } from "./stories/thumbelina/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -237,5 +239,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultUglyDucklingStoryProps,
     scenes: UGLY_DUCKLING_SCENES,
     Thumbnail: UglyDucklingThumbnail,
+  },
+  {
+    id: "ThumbelinaStory",
+    title: "Thumbelina",
+    component: ThumbelinaStory,
+    defaultProps: defaultThumbelinaStoryProps,
+    scenes: THUMBELINA_SCENES,
+    Thumbnail: ThumbelinaThumbnail,
   },
 ];

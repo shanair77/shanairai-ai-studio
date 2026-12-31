@@ -28,6 +28,7 @@ import { FROG_PRINCE_COMPONENTS } from "./stories/frog-prince";
 import { ELVES_SHOEMAKER_COMPONENTS } from "./stories/elves-shoemaker";
 import { RAPUNZEL_COMPONENTS } from "./stories/rapunzel";
 import { UGLY_DUCKLING_COMPONENTS } from "./stories/ugly-duckling";
+import { THUMBELINA_COMPONENTS } from "./stories/thumbelina";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -362,6 +363,21 @@ export const PACKAGING: Record<string, StoryPackaging> = {
         { scene: "winter", from: 6, zoom: 0.66, focusX: 1100 },
         { scene: "swan", from: 3, zoom: 0.66, focusX: 1050 },
         { scene: "moral", to: 10.5, zoom: 0.58, focusX: 960 },
+      ],
+    },
+  },
+  ThumbelinaStory: {
+    title: { en: "Thumbelina (2026 Edition)", es: "Pulgarcita (Edición 2026)" },
+    components: THUMBELINA_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/thumbelina/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "A GIRL IN A FLOWER?!", es: "¿¡UNA NIÑA EN UNA FLOR!?" },
+      segments: [
+        { scene: "bloom", from: 9, zoom: 0.66, focusX: 1150 },
+        { scene: "toad", to: 14, zoom: 0.66, focusX: 960 },
+        { scene: "fish", from: 6, zoom: 0.62, focusX: 1100 },
+        { scene: "moral", to: 10, zoom: 0.58, focusX: 960 },
       ],
     },
   },
