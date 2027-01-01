@@ -29,6 +29,7 @@ import { ELVES_SHOEMAKER_COMPONENTS } from "./stories/elves-shoemaker";
 import { RAPUNZEL_COMPONENTS } from "./stories/rapunzel";
 import { UGLY_DUCKLING_COMPONENTS } from "./stories/ugly-duckling";
 import { THUMBELINA_COMPONENTS } from "./stories/thumbelina";
+import { GINGERBREAD_COMPONENTS } from "./stories/gingerbread";
 
 /** Playlists on the channel (YouTube playlist ids live in `docs/kids-stories/QUEUE.md`). */
 export type PlaylistKey = "fables" | "fairy-tales";
@@ -381,7 +382,23 @@ export const PACKAGING: Record<string, StoryPackaging> = {
       ],
     },
   },
+  GingerbreadStory: {
+    title: { en: "The Gingerbread Man (2026 Edition)", es: "El Hombrecito de Jengibre (Edición 2026)" },
+    components: GINGERBREAD_COMPONENTS as Record<string, React.FC<{ scene: StoryScene }>>,
+    music: "kids/gingerbread/music.mp3",
+    playlist: "fairy-tales",
+    short: {
+      hook: { en: "CATCH THAT COOKIE!", es: "¡ATRAPEN ESA GALLETA!" },
+      segments: [
+        { scene: "bake", from: 13, zoom: 0.66, focusX: 1010 },
+        { scene: "street", from: 4, to: 16, zoom: 0.62, focusX: 960 },
+        { scene: "ride", from: 6, zoom: 0.66, focusX: 1060 },
+        { scene: "moral", to: 11, zoom: 0.58, focusX: 960 },
+      ],
+    },
+  },
 };
+
 
 export type CompilationSpec = {
   /** Composition id (letters, digits, hyphens). */

@@ -52,6 +52,8 @@ import { UglyDucklingStory, UglyDucklingThumbnail, defaultUglyDucklingStoryProps
 import { SCENES as UGLY_DUCKLING_SCENES } from "./stories/ugly-duckling/story";
 import { ThumbelinaStory, ThumbelinaThumbnail, defaultThumbelinaStoryProps } from "./stories/thumbelina";
 import { SCENES as THUMBELINA_SCENES } from "./stories/thumbelina/story";
+import { GingerbreadStory, GingerbreadThumbnail, defaultGingerbreadStoryProps } from "./stories/gingerbread";
+import { SCENES as GINGERBREAD_SCENES } from "./stories/gingerbread/story";
 
 export type KidsStory = {
   /** Composition id (letters, digits, hyphens). */
@@ -247,5 +249,13 @@ export const STORIES: KidsStory[] = [
     defaultProps: defaultThumbelinaStoryProps,
     scenes: THUMBELINA_SCENES,
     Thumbnail: ThumbelinaThumbnail,
+  },
+  {
+    id: "GingerbreadStory",
+    title: "The Gingerbread Man",
+    component: GingerbreadStory,
+    defaultProps: defaultGingerbreadStoryProps,
+    scenes: GINGERBREAD_SCENES,
+    Thumbnail: GingerbreadThumbnail,
   },
 ];
